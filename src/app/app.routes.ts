@@ -14,27 +14,26 @@ import { Dashboard } from './features/dashboard/dashboard';
 // Fasting
 import { NewFast } from './features/fasting/pages/new-fast/new-fast';
 import { ActiveFast } from './features/fasting/pages/active-fast/active-fast';
-import { NewEntry } from './features/fasting/pages/new-entry/new-entry';
-import { EditEntry } from './features/fasting/pages/edit-entry/edit-entry';
+import { EntryForm } from './features/fasting/pages/entry-form/entry-form';
+import { EntriesOverview } from './features/fasting/pages/entries-overview/entries-overview';
 import { EndFast } from './features/fasting/pages/end-fast/end-fast';
 import { FastSummary } from './features/fasting/pages/fast-summary/fast-summary';
 
 // Journal
-import { JournalBuilder } from './features/journal/pages/journal-builder/journal-builder';
+import { Library } from './features/journal/pages/library/library';
+import { TemplateBuilder } from './features/journal/pages/template-builder/template-builder';
 import { MetricLibrary } from './features/journal/pages/metric-library/metric-library';
 import { CustomMetric } from './features/journal/pages/custom-metric/custom-metric';
-
-// Templates
-import { TemplatesOverview } from './features/templates/pages/templates-overview/templates-overview';
-import { TemplateNew } from './features/templates/pages/template-new/template-new';
-import { TemplateEdit } from './features/templates/pages/template-edit/template-edit';
+import { TemplateOverview } from './features/journal/pages/template-overview/template-overview';
 
 // Other
 import { History } from './features/history/history';
-import { Analytics } from './features/analytics/analytics';
-import { Settings } from './features/settings/settings';
+import { Settings } from './features/settings/pages/settings/settings';
 
 export const routes: Routes = [
+  // Default route
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+
   // Authentication layout
   {
     path: '',
@@ -50,34 +49,35 @@ export const routes: Routes = [
     path: '',
     component: MainLayout,
     children: [
+      // Dashboard
       { path: 'dashboard', component: Dashboard },
 
       // Fasting
       { path: 'fast/new', component: NewFast },
       { path: 'fast/active', component: ActiveFast },
-      { path: 'fast/entry/new', component: NewEntry },
-      { path: 'fast/entry/edit', component: EditEntry },
+      { path: 'fast/entries-overview', component: EntriesOverview },
+      { path: 'fast/entry/new', component: EntryForm, data: { mode: 'new' } },
+      { path: 'fast/entry/edit/:id', component: EntryForm, data: { mode: 'edit' } },
       { path: 'fast/end', component: EndFast },
-      { path: 'fast/summary', component: FastSummary },
+      { path: 'fast/summary/:id', component: FastSummary },
 
-      // Journal
-      { path: 'journal/builder', component: JournalBuilder },
+      // Library and Journal
+      { path: 'library', component: Library },
       { path: 'journal/metrics', component: MetricLibrary },
       { path: 'journal/metrics/new', component: CustomMetric },
+      { path: 'journal/builder', component: TemplateBuilder, data: { mode: 'fast' } },
 
       // Templates
-      { path: 'templates', component: TemplatesOverview },
-      { path: 'templates/new', component: TemplateNew },
-      { path: 'templates/edit', component: TemplateEdit },
+      { path: 'templates', component: TemplateOverview },
+      { path: 'templates/new', component: TemplateBuilder, data: { mode: 'new' } },
+      { path: 'templates/edit/:id', component: TemplateBuilder, data: { mode: 'edit' } },
 
       // Other
       { path: 'history', component: History },
-      { path: 'analytics', component: Analytics },
       { path: 'settings', component: Settings },
     ],
   },
 
-  // Redirects
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  // Fallback route
   { path: '**', redirectTo: 'login' },
 ];
