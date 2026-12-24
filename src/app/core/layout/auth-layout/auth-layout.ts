@@ -9,3 +9,5 @@ import { Footer } from '../footer/footer';
   styleUrl: './auth-layout.css',
 })
 export class AuthLayout {}
+
+// Sem pišemo lastnosti, metode, konstruktorje, lifecycle hooks in dostop do servisov

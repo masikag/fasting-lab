@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">FastingLab – peščena ura in erlenmajerica</title>
+  <defs>
+    <!-- Osnovna geometrija, ki jo lahko pozneje animiraš (morph). -->
+    <path id="flask-shape" d="M44 23.5 H81.5 Q84.5 23.5 84.5 27 C84.5 37.5 76.5 45.5 68.5 51.2 C64.5 54 64.5 57.2 68 61.5 L91 94.5 Q95 100.2 88.8 100.2 H36.2 Q30 100.2 33.4 94.5 L56.4 61.5 C59.9 57.2 60 54 56 51.2 C48 45.5 40.5 37.5 40.5 27 Q40.5 23.5 44 23.5 Z"/>
+    <clipPath id="flask-clip">
+      <use href="#flask-shape"/>
+    </clipPath>
+  </defs>
+
+  <g id="flask">
+    <use id="glass" href="#flask-shape" fill="#EDE9FA"/>
+
+    <g clip-path="url(#flask-clip)">
+      <path id="sand" fill="#C9BFE5" d="M49 39.4 C55 39.2 58.2 37.8 62.5 37.8 C67.5 37.8 70.7 40 77 39.4 C71.7 44.6 64.4 48.8 62.5 53.1 C60.2 48.8 54.5 44.5 49 39.4 Z"/>
+      <path id="sand-stream" d="M62.5 55.1 V61" fill="none" stroke="#C9BFE5" stroke-width="1.1" stroke-linecap="round"/>
+      <circle id="falling-grain" cx="62.5" cy="63" r="1" fill="#D8A5C3"/>
+
+      <path id="liquid" fill="#D8A5C3" d="M29 88 C41 84.8 45 82.4 51 82.8 C61.5 83.3 69 88.2 78.5 87.6 C87 87.1 92.4 84.8 97 82.5 V104 H29 Z"/>
+      <circle id="bubble" cx="70" cy="76.5" r="3.2" fill="#D8A5C3"/>
+    </g>
+
+    <use id="outline" href="#flask-shape" fill="none" stroke="#7466B5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
