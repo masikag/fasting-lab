@@ -1,9 +1,11 @@
 <app-header></app-header>
 
-<app-navigation></app-navigation>
+<div class="app-layout">
+  <app-navigation></app-navigation>
 
-<main class="container py-4">
-  <router-outlet></router-outlet>
-</main>
+  <main class="app-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
 
 <app-footer></app-footer>

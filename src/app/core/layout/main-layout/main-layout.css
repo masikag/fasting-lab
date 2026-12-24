@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  flex: 1;
+}
+
+.app-content {
+  padding: 32px;
+  min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+  :host {
+    padding-bottom: calc(65px + env(safe-area-inset-bottom));
+  }
+
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-content {
+    padding: 16px;
+  }
+}

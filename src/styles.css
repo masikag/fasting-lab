@@ -1,1 +1,75 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
+
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+:root {
+  /* Color palette */
+  --primary: #7466b5;
+  --primary-hover: #6051a1;
+  --primary-light: #ede9fa;
+
+  --secondary: #647d70;
+  --background: #f7f7fa;
+  --surface: #ffffff;
+
+  --text: #292735;
+  --text-muted: #767481;
+  --border: #e3e1ea;
+
+  --success: #43856a;
+  --danger: #b94a5a;
+
+  /* Design system */
+  --radius: 14px;
+  --sidebar-width: 220px;
+
+  /* Bootstrap overrides */
+  --bs-body-bg: var(--background);
+  --bs-body-color: var(--text);
+  --bs-border-color: var(--border);
+  --bs-primary-rgb: 116, 102, 181;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-bg: var(--primary-hover);
+  --bs-btn-hover-border-color: var(--primary-hover);
+  --bs-btn-active-bg: var(--primary-hover);
+  --bs-btn-active-border-color: var(--primary-hover);
+}
+
+.btn,
+.form-control,
+.form-select {
+  border-radius: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}

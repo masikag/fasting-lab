@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [RouterLink],
   selector: 'app-navigation',
-  styleUrl: './navigation.css',
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navigation.html',
+  styleUrl: './navigation.css',
 })
 export class Navigation {}
