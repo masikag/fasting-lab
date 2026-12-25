@@ -1,0 +1,192 @@
+.entry-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin-top: 28px;
+}
+
+.field,
+.field label {
+  display: block;
+  min-width: 0;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  margin-bottom: 9px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input:not([type='range']),
+.field select,
+.field textarea,
+.rating-input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.field input:not([type='range']),
+.field select,
+.field textarea {
+  padding: 11px 13px;
+}
+
+.field textarea {
+  display: block;
+  min-height: 102px;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.field small {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.unit-input {
+  position: relative;
+}
+
+.unit-input input {
+  padding-right: 60px !important;
+}
+
+.unit-input span {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  color: var(--text-muted);
+  font-size: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.rating-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+}
+
+.rating-input input {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.rating-input span {
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.field :is(input, select, textarea):focus-visible,
+.rating-input:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+
+.field :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field .field-error {
+  color: var(--danger);
+}
+
+.entry-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.entry-footer p {
+  max-width: 230px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.preview-disclaimer {
+  margin: 22px 2px 0;
+  text-align: right;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@keyframes dashboard-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 950px) {
+  .active-grid { grid-template-columns: 1fr; }
+  .timer-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 10px 24px; }
+  .timer-panel .section-topline { grid-column: 1 / -1; }
+  .timer-circle { grid-row: span 2; }
+  .session-times { grid-template-columns: 1fr; margin: 0; }
+}
+
+@media (max-width: 680px) {
+  .support-grid { grid-template-columns: 1fr; }
+  .timer-panel { display: block; }
+  .timer-circle { margin: 28px auto; }
+  .session-times { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 22px; }
+}
+
+@media (max-width: 520px) {
+  .dashboard-shell { padding: 2px 0 28px; }
+  .preview-toolbar { justify-content: center; margin-bottom: 18px; }
+  .preview-label { width: 100%; text-align: center; }
+  .preview-options { width: 100%; justify-content: space-between; }
+  .preview-options button { flex: 1; padding-inline: 8px; }
+  .inactive-hero { min-height: 400px; padding: 48px 16px; border-radius: 25px; }
+  .inactive-hero::before { width: 320px; height: 320px; }
+  .inactive-hero h1 { font-size: 2.25rem; }
+  .hero-mark { right: -40px; width: 150px; }
+  .hero-note { max-width: 260px; }
+  .support-grid { gap: 14px; margin-top: 14px; }
+  .support-card, .timer-panel, .entry-panel { padding: 22px 20px; border-radius: 23px; }
+  .summary-facts { gap: 10px; }
+  .state-heading { padding-inline: 4px; }
+  .session-times { gap: 10px; }
+  .session-actions .action-button { flex: 1 1 100%; }
+  .entry-fields { grid-template-columns: 1fr; }
+  .field-wide { grid-column: auto; }
+  .entry-footer .action-button { width: 100%; }
+  .preview-disclaimer { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-state { animation: none; }
+  .dashboard-state.is-leaving { transition: none; }
+  .action-button, .support-card, .preview-options button { transition: none; }
+  .action-button:hover { transform: none; }
+}
+
+@media (max-width: 360px) {
+  .session-times { grid-template-columns: 1fr; }
+}

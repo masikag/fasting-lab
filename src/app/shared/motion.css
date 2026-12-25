@@ -1,0 +1,63 @@
+/* Shared presentation motion. Brand and navigation keep their own signature timelines. */
+:root {
+  --motion-fast: 180ms;
+  --motion-step: 360ms;
+  --motion-enter: 620ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-soft-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.motion-page { position: relative; isolation: isolate; }
+.motion-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 20px -16px auto;
+  height: 680px;
+  background: radial-gradient(ellipse at 18% 28%, color-mix(in srgb, var(--primary-light) 95%, transparent), transparent 58%), radial-gradient(ellipse at 88% 55%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 60%);
+  filter: blur(26px);
+  content: '';
+  pointer-events: none;
+}
+
+.motion-title,
+.motion-panel,
+.motion-detail {
+  animation: motion-settle var(--motion-enter) var(--motion-ease) both;
+  animation-delay: var(--motion-delay, 0ms);
+}
+
+.motion-title { --motion-distance: 22px; }
+.motion-panel { --motion-distance: 30px; }
+.motion-detail { --motion-distance: 12px; }
+
+.motion-delay-1 { --motion-delay: 90ms; }
+.motion-delay-2 { --motion-delay: 180ms; }
+.motion-delay-3 { --motion-delay: 270ms; }
+
+@keyframes motion-settle {
+  from { opacity: 0; transform: translate3d(0, var(--motion-distance, 20px), 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Below-fold sections enter as they scroll in; the base animation remains a visible fallback. */
+.motion-scroll {
+  animation: motion-settle var(--motion-enter) var(--motion-ease) both;
+}
+
+@supports (animation-timeline: view()) {
+  .motion-scroll {
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-title,
+  .motion-panel,
+  .motion-detail,
+  .motion-scroll {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

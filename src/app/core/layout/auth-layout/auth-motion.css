@@ -1,0 +1,127 @@
+@keyframes ambient-one {
+  from { transform: translate3d(-5vw, -2vh, 0) rotate(-12deg) scale(0.9); border-radius: 62% 38% 56% 44% / 46% 55% 45% 54%; }
+  to { transform: translate3d(18vw, 11vh, 0) rotate(12deg) scale(1.16); border-radius: 42% 58% 38% 62% / 58% 40% 60% 42%; }
+}
+
+@keyframes ambient-two {
+  from { transform: translate3d(8vw, 2vh, 0) rotate(7deg) scale(1.1); border-radius: 55% 45% 61% 39% / 41% 58% 42% 59%; }
+  to { transform: translate3d(-16vw, -13vh, 0) rotate(-16deg) scale(0.9); border-radius: 38% 62% 44% 56% / 59% 43% 57% 41%; }
+}
+
+@keyframes ambient-three {
+  from { transform: translate3d(-8vw, 6vh, 0) rotate(8deg) scale(0.84); }
+  to { transform: translate3d(13vw, -9vh, 0) rotate(-9deg) scale(1.12); }
+}
+
+.auth-logo-bubble {
+  opacity: 0;
+}
+
+.signature-playing .auth-form-stage {
+  pointer-events: none;
+  animation: panel-exit 3s ease-in both;
+}
+
+.signature-playing .auth-intro {
+  z-index: 5;
+  animation: brand-stage 3s ease-in-out both;
+}
+
+.signature-playing .auth-intro::before,
+.signature-playing .auth-description {
+  animation: supporting-copy-exit 3s both;
+}
+
+.logo-animating .auth-logo-sand {
+  animation: sand-exit 3s both;
+}
+
+.logo-animating .auth-logo-liquid {
+  animation: liquid-sway 3s ease-in-out both;
+}
+
+.logo-animating .auth-logo-bubble {
+  animation: bubble-escape 3s ease-out both;
+}
+
+.logo-animating .auth-logo {
+  animation: logo-contact 3s ease-in-out both;
+}
+
+.logo-animating .auth-brand-last-letter {
+  animation: letter-recoil 3s ease-in-out both;
+}
+
+@keyframes panel-exit {
+  0%, 6% { opacity: 1; transform: translateY(0); }
+  24%, 100% { opacity: 0; transform: translateY(32vh); }
+}
+
+@keyframes brand-stage {
+  0%, 5% { opacity: 1; transform: translate(0, 0) scale(1); }
+  31% { opacity: 1; transform: translate(var(--brand-shift-x), var(--brand-shift-y)) scale(1.17); }
+  83% { opacity: 1; transform: translate(var(--brand-shift-x), var(--brand-shift-y)) scale(var(--brand-max-scale)); }
+  91% { opacity: 1; transform: translate(var(--brand-shift-x), var(--brand-shift-y)) scale(var(--brand-max-scale)); }
+  100% { opacity: 0; transform: translate(var(--brand-shift-x), var(--brand-shift-y)) scale(var(--brand-max-scale)); }
+}
+
+@keyframes supporting-copy-exit {
+  0%, 9% { opacity: 1; }
+  24%, 100% { opacity: 0; }
+}
+
+@keyframes sand-exit {
+  0%, 27%, 89%, 100% { opacity: 1; }
+  42%, 76% { opacity: 0; }
+}
+
+@keyframes liquid-sway {
+  0%, 28%, 88%, 100% { transform: translateY(0); }
+  46% { transform: translateY(-2px); }
+  60% { transform: translateY(2px); }
+  74% { transform: translateY(-1px); }
+}
+
+@keyframes bubble-escape {
+  0%, 41% { opacity: 0; transform: translateY(0); }
+  44% { opacity: 1; transform: translateY(-4px); }
+  62% { opacity: 1; transform: translateY(-60px); }
+  72%, 100% { opacity: 0; transform: translateY(-76px); }
+}
+
+@keyframes logo-contact {
+  0%, 61%, 87%, 100% { transform: translateX(0) rotate(0); }
+  68% { transform: translateX(var(--logo-contact-half-x)) rotate(-4deg); }
+  74% { transform: translateX(var(--logo-contact-x)) rotate(-6deg); }
+  79% { transform: translateX(var(--logo-contact-half-x)) rotate(2deg); }
+}
+
+@keyframes letter-recoil {
+  0%, 72%, 85%, 100% { transform: translateX(0); }
+  76% { transform: translateX(-3px); }
+  80% { transform: translateX(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-ambient-layer {
+    animation: none;
+    will-change: auto;
+  }
+
+  .signature-playing .auth-form-stage,
+  .signature-playing .auth-intro,
+  .signature-playing .auth-intro::before,
+  .signature-playing .auth-description,
+  .logo-animating .auth-logo-sand,
+  .logo-animating .auth-logo-liquid,
+  .logo-animating .auth-logo-bubble,
+  .logo-animating .auth-logo,
+  .logo-animating .auth-brand-last-letter {
+    animation: none;
+  }
+
+  .signature-playing .auth-form-stage {
+    opacity: 0;
+  }
+}
+

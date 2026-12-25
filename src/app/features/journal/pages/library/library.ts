@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { MetricLibrary } from '../metric-library/metric-library';
 
 @Component({
-  imports: [],
+  imports: [MetricLibrary],
   selector: 'app-library',
   styleUrl: './library.css',
   templateUrl: './library.html',

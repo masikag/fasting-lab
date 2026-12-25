@@ -1,0 +1,35 @@
+/* Scoped presentation details for the static Fast Preparation screen. */
+.preparation-page .prep-template-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.preparation-page .prep-template-card { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: color-mix(in srgb,var(--surface) 70%,transparent); transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease); }
+.preparation-page .prep-template-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.preparation-page .prep-template-card:has(input:checked) { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light),0 12px 25px color-mix(in srgb,var(--primary) 10%,transparent); }
+.preparation-page .prep-template-card:has(input:focus-visible) { outline: 3px solid var(--primary); outline-offset: 3px; }
+.preparation-page .prep-template-card label { display: grid; gap: 9px; min-height: 184px; padding: 16px; cursor: pointer; }
+.preparation-page .template-card-head { display: flex; justify-content: space-between; align-items: start; gap: 6px; margin-bottom: 6px; }
+.preparation-page .template-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: var(--primary-light); }
+.preparation-page .template-icon img { width: 27px; height: 32px; object-fit: contain; }
+.preparation-page .prep-template-card strong { color: var(--text); font-size: 14px; }
+.preparation-page .template-description { color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+.preparation-page .template-selection { visibility: hidden; color: var(--primary-hover); font-size: 11px; font-weight: 700; }
+.preparation-page .prep-template-card:has(input:checked) .template-selection { visibility: visible; }
+.preparation-page .template-preview { padding: 11px 16px 15px; border-top: 1px solid var(--border); font-size: 12px; }
+.preparation-page .template-preview summary { color: var(--primary-hover); font-weight: 700; cursor: pointer; }
+.preparation-page .template-preview summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.preparation-page .metric-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.preparation-page .create-template { margin-top: 16px; }
+.preparation-page .review-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.preparation-page .review-card { min-width: 0; padding: 18px; border: 1px solid var(--border); border-radius: 17px; background: color-mix(in srgb,var(--surface) 69%,transparent); }
+.preparation-page .review-card h3 { margin-bottom: 14px; font-size: 14px; }
+.preparation-page .review-card dl { display: grid; gap: 12px; margin: 0; }
+.preparation-page .review-card dt { color: var(--text-muted); font-size: 11px; }
+.preparation-page .review-card dd { margin: 3px 0 0; color: var(--text); font-size: 12px; font-weight: 650; line-height: 1.45; }
+.preparation-page .selected-template-line { display: flex; align-items: center; gap: 12px; }
+.preparation-page .selected-template-line > div { display: grid; gap: 3px; }
+.preparation-page .selected-template-line strong { font-size: 13px; }
+.preparation-page .selected-template-line span:last-child { color: var(--text-muted); font-size: 11px; }
+.preparation-page .review-actions .ui-button:first-child { margin-right: auto; }
+.preparation-page .preparation-note { margin-top: 17px !important; }
+@media (max-width: 1100px) { .preparation-page .prep-template-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 900px) { body .preparation-page .preparation-layout { grid-template-columns: 1fr; gap: 14px; } body .preparation-page .step-rail { padding: 20px 24px; } body .preparation-page .rail-title { margin-bottom: 10px; } body .preparation-page .step-rail-list { grid-template-columns: repeat(5,minmax(0,1fr)); } body .preparation-page .step-choice label { display: grid; justify-items: center; gap: 7px; padding: 8px 2px; text-align: center; } .preparation-page .step-copy small { display: none !important; } body .preparation-page .step-copy strong { font-size: 11px; } body .preparation-page .rail-note { margin-top: 10px; padding-top: 10px; } body .preparation-page .step-panel { min-height: 0; } }
+@media (max-width: 600px) { body .preparation-page .preparation-heading { margin-bottom: 22px; } body .preparation-page .step-rail { padding: 16px 12px; border-radius: 22px; } body .preparation-page .step-choice { min-width: 0; } body .preparation-page .step-choice label { display: flex; justify-content: center; } body .preparation-page .step-marker { width: 40px; height: 40px; flex-basis: 40px; } body .preparation-page .step-copy { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; } body .preparation-page .step-panel { padding: 24px 18px; border-radius: 23px; } body .preparation-page .step-body { padding-top: 34px; } body .preparation-page .context-fields,body .preparation-page .prep-template-grid,body .preparation-page .review-grid { grid-template-columns: 1fr; } body .preparation-page .step-footer .ui-button { flex: 1; } body .preparation-page .review-actions .ui-button { flex: 1 1 42%; } }
+@media (prefers-reduced-motion: reduce) { .preparation-page .step-body { animation: none !important; } .preparation-page .step-choice label,.preparation-page .step-marker,.preparation-page .prep-template-card { transition: none !important; } .preparation-page .step-choice:has(input:checked) .step-marker,.preparation-page .prep-template-card:hover { transform: none !important; } }

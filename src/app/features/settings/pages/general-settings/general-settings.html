@@ -1,1 +1,15 @@
-<p>general-settings works!</p>
+<section class="ui-glass preferences-panel" aria-labelledby="preferences-heading">
+  <div class="settings-section-heading"><span class="section-number">02</span><div><p class="ui-eyebrow">Preferences</p><h2 id="preferences-heading">Make it yours</h2></div></div>
+  <p class="settings-intro">These controls show the intended settings layout. They do not change the app yet.</p>
+  <fieldset class="theme-options"><legend>Appearance</legend>
+    <label><input type="radio" name="example-theme" checked /><span>Light</span></label>
+    <label><input type="radio" name="example-theme" /><span>Dark</span></label>
+    <label><input type="radio" name="example-theme" /><span>System</span></label>
+  </fieldset>
+  <div class="preferences-fields">
+    <div class="ui-field"><label for="settings-date-format">Date format</label><select id="settings-date-format" class="ui-select"><option>Day / Month / Year</option><option>Month / Day / Year</option></select></div>
+    <div class="ui-field"><label for="settings-time-format">Time format</label><select id="settings-time-format" class="ui-select"><option>24-hour</option><option>12-hour</option></select></div>
+    <div class="ui-field"><label for="settings-units">Measurement units</label><select id="settings-units" class="ui-select"><option>Metric · kg, cm</option><option>Imperial · lb, in</option></select></div>
+    <div class="ui-field"><label for="settings-motion">Motion preference</label><select id="settings-motion" class="ui-select"><option>Follow system setting</option><option>Reduce motion</option><option>Full motion</option></select><small>Your system's reduced-motion setting is already respected.</small></div>
+  </div>
+</section>

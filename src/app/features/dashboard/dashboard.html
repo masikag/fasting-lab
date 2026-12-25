@@ -1,1 +1,87 @@
-<p>dashboard works!</p>
+<div class="dashboard-shell">
+  <div class="preview-toolbar motion-detail" aria-label="Dashboard development preview">
+    <span class="preview-label">Development preview <span aria-hidden="true">·</span> example data</span>
+    <div class="preview-options" role="group" aria-label="Static dashboard examples">
+      <input class="visually-hidden" type="radio" name="dashboard-example" id="dashboard-inactive" checked />
+      <label for="dashboard-inactive">Inactive</label>
+      <input class="visually-hidden" type="radio" name="dashboard-example" id="dashboard-new" />
+      <label for="dashboard-new">New user</label>
+      <input class="visually-hidden" type="radio" name="dashboard-example" id="dashboard-active" />
+      <label for="dashboard-active">Active</label>
+    </div>
+  </div>
+
+      <div class="dashboard-state inactive-state dashboard-inactive-example" aria-labelledby="inactive-title">
+        <section class="inactive-hero glass-panel motion-panel" aria-labelledby="inactive-title">
+          <div class="hero-mark" aria-hidden="true"><img src="/images/logo.svg" alt="" /></div>
+          <p class="eyebrow">Your time between sessions</p>
+          <h1 id="inactive-title" class="motion-title motion-delay-1">Since my last fast</h1>
+          <div class="elapsed-display motion-detail motion-delay-2" aria-label="Example: 3 days, 14 hours and 26 minutes">
+            <div><strong>03</strong><span>days</span></div>
+            <span class="elapsed-separator" aria-hidden="true">:</span>
+            <div><strong>14</strong><span>hours</span></div>
+            <span class="elapsed-separator" aria-hidden="true">:</span>
+            <div><strong>26</strong><span>minutes</span></div>
+          </div>
+          <p class="hero-note">A quiet moment to reflect before your next session.</p>
+          <button class="action-button primary-action" type="button" aria-describedby="preview-disclaimer">Start fasting <span aria-hidden="true">↗</span></button>
+        </section>
+
+        <div class="support-grid">
+          <section class="support-card glass-panel motion-scroll" aria-labelledby="last-fast-title">
+            <div class="card-heading"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9m10-18c0 5-5 6-5 9s5 4 5 9" /></svg></span><span class="eyebrow">Recorded session</span></div>
+            <h2 id="last-fast-title">Last fast summary</h2>
+            <div class="summary-facts"><div><span>Date</span><strong><time datetime="2026-12-20">20 Dec 2026</time></strong></div><div><span>Recorded duration</span><strong>16 h 30 min</strong></div></div>
+            <button type="button" class="text-action" aria-describedby="preview-disclaimer">View summary <span aria-hidden="true">↗</span></button>
+          </section>
+
+          <section class="support-card glass-panel motion-scroll" aria-labelledby="entries-title">
+            <div class="card-heading"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10M7 8h10M7 12h7M5 3h14v18H5z" /></svg></span><span class="eyebrow">From your journal</span></div>
+            <h2 id="entries-title">Recent journal entries</h2>
+            <ul class="recent-entries">
+              <li><time datetime="2026-12-20T13:15">20 Dec · 13:15</time><p>Noted a calm afternoon and a short walk.</p></li>
+              <li><time datetime="2026-12-19T18:40">19 Dec · 18:40</time><p>Wrote down how the evening felt.</p></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <div class="dashboard-state inactive-state dashboard-new-example" aria-labelledby="new-title">
+        <section class="inactive-hero empty-hero glass-panel motion-panel" aria-labelledby="new-title">
+          <div class="hero-mark" aria-hidden="true"><img src="/images/logo.svg" alt="" /></div>
+          <p class="eyebrow">Your journal begins here</p>
+          <h1 id="new-title" class="motion-title motion-delay-1">No fasting history yet</h1>
+          <p class="empty-copy">When you record a fast, its summary and journal entries will appear here. You can begin whenever you are ready.</p>
+          <button class="action-button primary-action" type="button" aria-describedby="preview-disclaimer">Start fasting <span aria-hidden="true">↗</span></button>
+        </section>
+      </div>
+      <div class="dashboard-state active-state dashboard-active-example" aria-labelledby="active-title">
+        <div class="state-heading motion-title"><div><p class="eyebrow">Session in progress</p><h1 id="active-title">Your active fast</h1><p>Time and observations, together in one place.</p></div></div>
+        <div class="active-grid">
+          <section class="timer-panel glass-panel motion-panel motion-delay-1" aria-labelledby="timer-title">
+            <div class="section-topline"><span class="eyebrow">Current session</span><span class="status-pill"><span aria-hidden="true"></span> Active</span></div>
+            <div class="timer-circle" role="group" aria-labelledby="timer-title timer-value">
+              <div class="timer-center"><p id="timer-title">Elapsed time</p><time id="timer-value" datetime="PT16H42M8S">16:42:08</time><span>hours <span aria-hidden="true">·</span> minutes <span aria-hidden="true">·</span> seconds</span></div>
+            </div>
+            <dl class="session-times">
+              <div><dt>Started</dt><dd><time datetime="2026-12-24T05:30">24 Dec 2026 · 05:30</time></dd></div>
+              <div><dt>Planned end <small>(example)</small></dt><dd><time datetime="2026-12-24T23:30">24 Dec 2026 · 23:30</time></dd></div>
+            </dl>
+            <div class="session-actions"><button class="action-button primary-action" type="button" aria-describedby="preview-disclaimer">End Fast</button><button class="action-button secondary-action" type="button" aria-describedby="preview-disclaimer">View active fast <span aria-hidden="true">↗</span></button></div>
+          </section>
+
+          <section class="entry-panel glass-panel motion-panel motion-delay-2" aria-labelledby="entry-title">
+            <div class="section-topline"><span class="eyebrow">Journal · preview form</span><span class="entry-date"><time datetime="2026-12-24T14:12">24 Dec · 14:12</time></span></div>
+            <h2 id="entry-title">Add an observation</h2>
+            <p class="panel-intro">Example fields for a future journal template.</p>
+            <div class="entry-fields">
+              <div class="field"><label for="demo-sleep">Sleep</label><div class="unit-input"><input id="demo-sleep" type="number" min="0" step="0.5" placeholder="0" aria-describedby="sleep-hint" /><span>hours</span></div><small id="sleep-hint">Number with unit</small></div>
+              <div class="field"><label for="demo-energy">Energy level</label><div class="rating-input"><input id="demo-energy" type="range" min="1" max="5" value="3" aria-label="Energy level, example rating from 1 to 5" /><span aria-hidden="true">1–5</span></div><small>Rating input</small></div>
+              <div class="field field-wide"><label for="demo-mood">How do you feel?</label><select id="demo-mood"><option value="" selected>Choose an observation</option><option>Calm</option><option>Neutral</option><option>Restless</option></select></div>
+              <div class="field field-wide"><label for="demo-notes">Notes</label><textarea id="demo-notes" rows="4" placeholder="Write what you would like to remember…"></textarea></div>
+            </div>
+            <div class="entry-footer"><p>No entry will be saved in this preview.</p><button class="action-button primary-action" type="button" aria-describedby="preview-disclaimer">Save entry</button></div>
+          </section>
+        </div>
+      </div>
+  <p id="preview-disclaimer" class="preview-disclaimer">Development preview only. Buttons and fields are not connected to fasting or journal data.</p>
+</div>

@@ -1,0 +1,6 @@
+.settings-page { max-width: 1330px; }
+.settings-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 20px; }
+app-profile-settings,app-general-settings,app-account-settings { display: block; min-width: 0; }
+app-account-settings { grid-column: 1/-1; }
+.settings-page > .ui-preview-note { margin-top: 20px; }
+@media (max-width: 950px) { .settings-grid { grid-template-columns: 1fr; gap: 15px; } app-account-settings { grid-column: auto; } }

@@ -1,1 +1,49 @@
-<p>entry-form works!</p>
+<div class="workspace-ui entry-page motion-page">
+  <!-- Static visual variants. The student will choose the mode from Angular routing and entry data. -->
+  <div class="entry-static-choices" role="group" aria-label="Static entry examples">
+    <span>Development preview · visual examples</span>
+    <input class="visually-hidden" type="radio" name="entry-example" id="entry-example-new" checked />
+    <label for="entry-example-new">New entry</label>
+    <input class="visually-hidden" type="radio" name="entry-example" id="entry-example-edit" />
+    <label for="entry-example-edit">Edit entry</label>
+  </div>
+
+  <div class="entry-variant entry-new-example">
+    <header class="ui-header motion-title"><div><p class="ui-eyebrow">Journal · development preview</p><h1>New entry</h1><p class="ui-muted">Record the observations that matter to you.</p></div><span class="ui-pill ui-pill-custom">Example form</span></header>
+    <div class="entry-layout">
+      <section class="entry-main ui-glass motion-panel motion-delay-1" aria-labelledby="entry-new-fields-title">
+        <div class="entry-section-heading"><div><p class="ui-eyebrow">Daily check-in · example template</p><h2 id="entry-new-fields-title">Journal fields</h2></div><span class="ui-pill">4 metrics</span></div>
+        <div class="entry-fields">
+          <div class="ui-field field-wide"><label for="new-entry-recorded">Entry date and time</label><input id="new-entry-recorded" class="ui-input" type="datetime-local" /><small>Example timestamp for the editable preview.</small></div>
+          <div class="ui-field"><label for="new-entry-sleep">Sleep</label><div class="unit-field"><input id="new-entry-sleep" class="ui-input" type="number" min="0" step="0.5" placeholder="0" /><span>hours</span></div></div>
+          <div class="ui-field"><label for="new-entry-energy">Energy level</label><input id="new-entry-energy" type="range" min="1" max="5" value="3" /><small>Rating from 1 to 5</small></div>
+          <div class="ui-field"><label for="new-entry-mood">Mood</label><select id="new-entry-mood" class="ui-select"><option value="" selected>Choose an observation</option><option>Calm</option><option>Neutral</option><option>Restless</option></select></div>
+          <div class="ui-field field-wide"><label for="new-entry-notes">Notes</label><textarea id="new-entry-notes" class="ui-textarea" rows="5" placeholder="Write what you would like to remember"></textarea></div>
+        </div>
+        <div class="entry-actions ui-divider"><button type="button" class="ui-button ui-button-secondary" aria-describedby="entry-static-note">Cancel</button><button type="button" class="ui-button ui-button-primary" aria-describedby="entry-static-note">Save entry</button></div>
+        <p class="ui-preview-note">Development preview · This form does not validate or save journal data.</p>
+      </section>
+      <aside class="entry-aside ui-glass motion-panel motion-delay-2" aria-label="Entry context"><span class="aside-mark" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span><p class="ui-eyebrow">From your journal</p><h2>One entry, in context.</h2><p class="ui-muted">The fields shown here are example metrics. Your selected template will determine the actual entry form in a later integration phase.</p><div class="aside-detail"><span>Session</span><strong>20–21 Dec 2026</strong></div><div class="aside-detail"><span>Template</span><strong>Daily check-in</strong></div></aside>
+    </div>
+  </div>
+
+  <div class="entry-variant entry-edit-example">
+    <header class="ui-header motion-title"><div><p class="ui-eyebrow">Journal · development preview</p><h1>Edit entry</h1><p class="ui-muted">Review and adjust this example observation.</p></div><span class="ui-pill ui-pill-custom">Example values</span></header>
+    <div class="entry-layout">
+      <section class="entry-main ui-glass motion-panel motion-delay-1" aria-labelledby="entry-edit-fields-title">
+        <div class="entry-section-heading"><div><p class="ui-eyebrow">Daily check-in · example template</p><h2 id="entry-edit-fields-title">Journal fields</h2></div><span class="ui-pill">4 metrics</span></div>
+        <div class="entry-fields">
+          <div class="ui-field field-wide"><label for="edit-entry-recorded">Entry date and time</label><input id="edit-entry-recorded" class="ui-input" type="datetime-local" value="2026-12-20T21:15" /><small>Example timestamp for the editable preview.</small></div>
+          <div class="ui-field"><label for="edit-entry-sleep">Sleep</label><div class="unit-field"><input id="edit-entry-sleep" class="ui-input" type="number" min="0" step="0.5" value="7.5" /><span>hours</span></div></div>
+          <div class="ui-field"><label for="edit-entry-energy">Energy level</label><input id="edit-entry-energy" type="range" min="1" max="5" value="3" /><small>Rating from 1 to 5</small></div>
+          <div class="ui-field"><label for="edit-entry-mood">Mood</label><select id="edit-entry-mood" class="ui-select"><option value="">Choose an observation</option><option selected>Calm</option><option>Neutral</option><option>Restless</option></select></div>
+          <div class="ui-field field-wide"><label for="edit-entry-notes">Notes</label><textarea id="edit-entry-notes" class="ui-textarea" rows="5">A calm evening. Took a short walk and felt settled.</textarea></div>
+        </div>
+        <div class="entry-actions ui-divider"><button type="button" class="ui-button ui-button-secondary" aria-describedby="entry-static-note">Cancel</button><button type="button" class="ui-button ui-button-primary" aria-describedby="entry-static-note">Save changes</button></div>
+        <p class="ui-preview-note">Development preview · This form does not validate or save journal data.</p>
+      </section>
+      <aside class="entry-aside ui-glass motion-panel motion-delay-2" aria-label="Entry context"><span class="aside-mark" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span><p class="ui-eyebrow">From your journal</p><h2>One entry, in context.</h2><p class="ui-muted">The fields shown here are example metrics. Your selected template will determine the actual entry form in a later integration phase.</p><div class="aside-detail"><span>Session</span><strong>20–21 Dec 2026</strong></div><div class="aside-detail"><span>Template</span><strong>Daily check-in</strong></div></aside>
+    </div>
+  </div>
+  <p id="entry-static-note" class="ui-preview-note">Static examples only. Choose a visual variant above; actions are not connected.</p>
+</div>

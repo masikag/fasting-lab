@@ -1,0 +1,24 @@
+:host { display: block; min-width: 0; }
+.metric-editor-page { max-width: 960px; }
+.metric-editor-page.embedded { max-width: none; padding: 0; }
+.editor-panel { padding: clamp(24px, 3vw, 42px); }
+.editor-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin-bottom: 27px; }
+.editor-heading h2 { margin-bottom: 7px; }
+.editor-heading p:last-child { margin-bottom: 0; font-size: 13px; }
+.editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.editor-fields > .ui-field:nth-child(2) { grid-row: span 2; }
+.editor-fields > .ui-field:nth-child(2) textarea { min-height: 126px; }
+.optional { color: var(--text-muted); font-weight: 400; }
+.config-field, .config-pair, .type-hint { grid-column: 1 / -1; }
+.config-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.type-hint { margin: 0; padding: 15px 17px; border-radius: 14px; background: color-mix(in srgb, var(--primary-light) 55%, transparent); color: var(--primary-hover); font-size: 13px; }
+.type-long, .type-number, .type-boolean, .type-rating, .type-selection, .type-datetime { display: none; }
+.metric-editor-page:has(#metric-type option:not([value='short']):checked) .type-short { display: none; }
+.metric-editor-page:has(#metric-type option[value='long']:checked) .type-long,
+.metric-editor-page:has(#metric-type option[value='boolean']:checked) .type-boolean,
+.metric-editor-page:has(#metric-type option[value='datetime']:checked) .type-datetime { display: block; }
+.metric-editor-page:has(#metric-type option[value='number']:checked) .type-number { display: block; }
+.metric-editor-page:has(#metric-type option[value='rating']:checked) .type-rating { display: grid; }
+.metric-editor-page:has(#metric-type option[value='selection']:checked) .type-selection { display: block; }
+.editor-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 30px; padding-top: 23px; }
+@media (max-width: 650px) { .editor-panel { padding: 24px 18px; } .editor-fields { grid-template-columns: 1fr; gap: 18px; } .editor-fields > .ui-field:nth-child(2) { grid-row: auto; } .config-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .editor-actions .ui-button { flex: 1; } }

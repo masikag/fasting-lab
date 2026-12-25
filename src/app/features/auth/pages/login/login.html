@@ -1,0 +1,25 @@
+<section class="auth-panel" aria-labelledby="login-title">
+  <div class="auth-panel-heading">
+    <p class="auth-eyebrow">Welcome back</p>
+    <h2 id="login-title">Sign in</h2>
+    <p>Return to your journal.</p>
+  </div>
+
+  <form class="auth-form" novalidate>
+    <div class="auth-field">
+      <label for="login-email">Email</label>
+      <input id="login-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" />
+      <p class="auth-error" id="login-email-error" hidden>Enter a valid email address.</p>
+    </div>
+
+    <div class="auth-field">
+      <label for="login-password">Password</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" />
+      <p class="auth-error" id="login-password-error" hidden>Enter your password.</p>
+    </div>
+
+    <button class="auth-submit" type="button">Sign in</button>
+  </form>
+
+  <p class="auth-switch">New to FastingLab? <a routerLink="/registration">Create an account</a></p>
+</section>

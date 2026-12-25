@@ -1,9 +1,41 @@
-<main class="auth-container">
-  <div class="auth-content">
-    <h1 class="auth-brand">Fasting<span>Lab</span></h1>
-
-    <router-outlet></router-outlet>
+<main #authContainer class="auth-container" [class.intro-pending]="!introReady() && !introPlaying()" [class.intro-playing]="introPlaying()" [class.logo-animating]="logoAnimating()" [class.signature-playing]="signaturePlaying()" [class.panel-transition]="panelTransition()">
+  <div class="auth-ambient" aria-hidden="true">
+    <span class="auth-ambient-layer auth-ambient-layer-one"></span>
+    <span class="auth-ambient-layer auth-ambient-layer-two"></span>
+    <span class="auth-ambient-layer auth-ambient-layer-three"></span>
   </div>
-</main>
 
-<app-footer></app-footer>
+  <div class="auth-content">
+    <div #authIntro class="auth-intro">
+      <h1 #brandWordmark class="auth-brand">
+        <span class="auth-brand-text">Fasting<span class="auth-brand-accent">La<span #lastLetter class="auth-brand-last-letter">b</span></span></span>
+        <svg #logoMark class="auth-logo" viewBox="26 18 74 88" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="auth-logo-shape" d="M44 23.5 H81.5 Q84.5 23.5 84.5 27 C84.5 37.5 76.5 45.5 68.5 51.2 C64.5 54 64.5 57.2 68 61.5 L91 94.5 Q95 100.2 88.8 100.2 H36.2 Q30 100.2 33.4 94.5 L56.4 61.5 C59.9 57.2 60 54 56 51.2 C48 45.5 40.5 37.5 40.5 27 Q40.5 23.5 44 23.5 Z">
+              <animate #logoMorph attributeName="d" begin="indefinite" dur="3s" fill="remove" calcMode="spline" keyTimes="0;0.24;0.43;0.73;0.89;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" values="M44 23.5 H81.5 Q84.5 23.5 84.5 27 C84.5 37.5 76.5 45.5 68.5 51.2 C64.5 54 64.5 57.2 68 61.5 L91 94.5 Q95 100.2 88.8 100.2 H36.2 Q30 100.2 33.4 94.5 L56.4 61.5 C59.9 57.2 60 54 56 51.2 C48 45.5 40.5 37.5 40.5 27 Q40.5 23.5 44 23.5 Z;M44 23.5 H81.5 Q84.5 23.5 84.5 27 C84.5 37.5 76.5 45.5 68.5 51.2 C64.5 54 64.5 57.2 68 61.5 L91 94.5 Q95 100.2 88.8 100.2 H36.2 Q30 100.2 33.4 94.5 L56.4 61.5 C59.9 57.2 60 54 56 51.2 C48 45.5 40.5 37.5 40.5 27 Q40.5 23.5 44 23.5 Z;M54 23.5 H71 Q73 23.5 73 27 C73 33 72 37 72 42 C72 47 74 49 77 54 L96 94.5 Q99 100.2 92 100.2 H33 Q26 100.2 29 94.5 L48 54 C51 49 53 47 53 42 C53 37 52 33 52 27 Q52 23.5 54 23.5 Z;M54 23.5 H71 Q73 23.5 73 27 C73 33 72 37 72 42 C72 47 74 49 77 54 L96 94.5 Q99 100.2 92 100.2 H33 Q26 100.2 29 94.5 L48 54 C51 49 53 47 53 42 C53 37 52 33 52 27 Q52 23.5 54 23.5 Z;M44 23.5 H81.5 Q84.5 23.5 84.5 27 C84.5 37.5 76.5 45.5 68.5 51.2 C64.5 54 64.5 57.2 68 61.5 L91 94.5 Q95 100.2 88.8 100.2 H36.2 Q30 100.2 33.4 94.5 L56.4 61.5 C59.9 57.2 60 54 56 51.2 C48 45.5 40.5 37.5 40.5 27 Q40.5 23.5 44 23.5 Z;M44 23.5 H81.5 Q84.5 23.5 84.5 27 C84.5 37.5 76.5 45.5 68.5 51.2 C64.5 54 64.5 57.2 68 61.5 L91 94.5 Q95 100.2 88.8 100.2 H36.2 Q30 100.2 33.4 94.5 L56.4 61.5 C59.9 57.2 60 54 56 51.2 C48 45.5 40.5 37.5 40.5 27 Q40.5 23.5 44 23.5 Z" />
+            </path>
+            <clipPath id="auth-logo-clip"><use href="#auth-logo-shape" /></clipPath>
+          </defs>
+          <use href="#auth-logo-shape" fill="#EDE9FA" />
+          <g clip-path="url(#auth-logo-clip)">
+            <g class="auth-logo-sand">
+              <path fill="#C9BFE5" d="M49 39.4 C55 39.2 58.2 37.8 62.5 37.8 C67.5 37.8 70.7 40 77 39.4 C71.7 44.6 64.4 48.8 62.5 53.1 C60.2 48.8 54.5 44.5 49 39.4 Z" />
+              <path d="M62.5 55.1 V61" fill="none" stroke="#C9BFE5" stroke-width="1.1" stroke-linecap="round" />
+              <circle cx="62.5" cy="63" r="1" fill="#D8A5C3" />
+            </g>
+            <path class="auth-logo-liquid" fill="#D8A5C3" d="M29 88 C41 84.8 45 82.4 51 82.8 C61.5 83.3 69 88.2 78.5 87.6 C87 87.1 92.4 84.8 97 82.5 V104 H29 Z" />
+          </g>
+          <circle class="auth-logo-bubble" cx="66" cy="78" r="3" fill="#D8A5C3" />
+          <use href="#auth-logo-shape" fill="none" stroke="#7466B5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </h1>
+      <p class="auth-description" [attr.aria-hidden]="!introReady() || signaturePlaying() ? 'true' : null">A clear space for your fasting journal.</p>
+    </div>
+
+    <div class="auth-form-stage" [attr.inert]="!introReady() || signaturePlaying() ? '' : null" [attr.aria-hidden]="!introReady() || signaturePlaying() ? 'true' : null">
+      <router-outlet (activate)="onAuthPageActivated()"></router-outlet>
+    </div>
+  </div>
+
+  <span class="visually-hidden" aria-live="polite">{{ introPlaying() ? 'Authentication intro playing' : signaturePlaying() ? 'Login animation playing' : '' }}</span>
+</main>

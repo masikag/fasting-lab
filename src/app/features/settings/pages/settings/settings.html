@@ -1,7 +1,9 @@
-<div class="container">
-  <h1>Settings</h1>
-
-  <app-general-settings></app-general-settings>
-  <app-profile-settings></app-profile-settings>
-  <app-account-settings></app-account-settings>
+<div class="workspace-ui settings-page motion-page">
+  <header class="ui-header motion-title"><div><p class="ui-eyebrow">Personal space · static preview</p><h1>Settings</h1><p class="ui-muted">A clear place for account details and everyday preferences.</p></div></header>
+  <div class="settings-grid">
+    <app-profile-settings class="motion-panel motion-delay-1"></app-profile-settings>
+    <app-general-settings class="motion-panel motion-delay-2"></app-general-settings>
+    <app-account-settings class="motion-panel motion-delay-3"></app-account-settings>
+  </div>
+  <p id="settings-static-note" class="ui-preview-note">Static development preview · Changes and actions are not saved or connected to an account.</p>
 </div>

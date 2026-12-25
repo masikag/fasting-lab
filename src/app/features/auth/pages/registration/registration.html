@@ -1,1 +1,37 @@
-<p>registration works!</p>
+<section class="auth-panel" aria-labelledby="registration-title">
+  <div class="auth-panel-heading">
+    <p class="auth-eyebrow">Begin here</p>
+    <h2 id="registration-title">Create account</h2>
+    <p>Make room for your notes and reflections.</p>
+  </div>
+
+  <form class="auth-form" novalidate>
+    <div class="auth-field">
+      <label for="registration-name">Name</label>
+      <input id="registration-name" name="name" type="text" autocomplete="name" placeholder="Your name" />
+      <p class="auth-error" id="registration-name-error" hidden>Enter your name.</p>
+    </div>
+
+    <div class="auth-field">
+      <label for="registration-email">Email</label>
+      <input id="registration-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" />
+      <p class="auth-error" id="registration-email-error" hidden>Enter a valid email address.</p>
+    </div>
+
+    <div class="auth-field">
+      <label for="registration-password">Password</label>
+      <input id="registration-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" />
+      <p class="auth-error" id="registration-password-error" hidden>Enter a password.</p>
+    </div>
+
+    <div class="auth-field">
+      <label for="registration-confirm-password">Confirm password</label>
+      <input id="registration-confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Repeat your password" />
+      <p class="auth-error" id="registration-confirm-password-error" hidden>Passwords do not match.</p>
+    </div>
+
+    <button class="auth-submit" type="button">Create account</button>
+  </form>
+
+  <p class="auth-switch">Already have an account? <a routerLink="/login">Sign in</a></p>
+</section>

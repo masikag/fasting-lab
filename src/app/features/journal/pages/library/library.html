@@ -1,1 +1,41 @@
-<p>library works!</p>
+<div class="workspace-ui library-page motion-page">
+  <header class="ui-header motion-title"><div><p class="ui-eyebrow">Your journal workspace · development preview</p><h1>My Library</h1><p class="ui-muted">Keep your reusable templates and observations together.</p></div><button type="button" class="ui-button ui-button-primary" aria-describedby="library-static-note">Create template <span aria-hidden="true">↗</span></button></header>
+  <div class="library-tabs motion-detail" role="group" aria-label="Static library examples">
+    <input class="visually-hidden" type="radio" name="library-example" id="templates-tab" checked />
+    <label for="templates-tab">My templates</label>
+    <input class="visually-hidden" type="radio" name="library-example" id="metrics-tab" />
+    <label for="metrics-tab">Metric library</label>
+  </div>
+
+  <section class="library-section templates-section" aria-label="Example templates">
+    <div class="section-topline"><div><p class="ui-eyebrow">Saved layouts</p><h2>My templates <span class="count">3</span></h2></div><button type="button" class="ui-button ui-button-quiet" aria-describedby="library-static-note">Preview empty state</button></div>
+    <div class="template-grid">
+      <article class="template-card ui-glass" style="animation-delay: 0ms">
+        <div class="template-card-top"><span class="template-icon" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span><span class="ui-pill">4 metrics</span></div>
+        <h3>Daily check-in</h3><p class="template-description">A short record of sleep, energy and mood.</p>
+        <div class="template-meta"><span>Last modified</span><time datetime="2026-12-21">21 Dec 2026</time></div>
+        <div class="template-actions ui-divider"><button type="button" class="ui-button ui-button-quiet ui-button-small" aria-describedby="library-static-note">Preview</button><button type="button" class="ui-button ui-button-quiet ui-button-small" aria-describedby="library-static-note">Edit</button><button type="button" class="ui-button ui-button-quiet ui-button-small delete-action" aria-describedby="library-static-note">Delete</button></div>
+        <div class="template-preview" hidden><p>Included metrics</p><div><span class="ui-pill">Sleep</span><span class="ui-pill">Energy level</span><span class="ui-pill">Mood</span><span class="ui-pill">Notes</span></div></div>
+      </article>
+      <article class="template-card ui-glass" style="animation-delay: 85ms">
+        <div class="template-card-top"><span class="template-icon" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span><span class="ui-pill">3 metrics</span></div>
+        <h3>Quiet reflection</h3><p class="template-description">Open notes and a few gentle questions.</p>
+        <div class="template-meta"><span>Last modified</span><time datetime="2026-12-15">15 Dec 2026</time></div>
+        <div class="template-actions ui-divider"><button type="button" class="ui-button ui-button-quiet ui-button-small" aria-describedby="library-static-note">Preview</button><button type="button" class="ui-button ui-button-quiet ui-button-small" aria-describedby="library-static-note">Edit</button><button type="button" class="ui-button ui-button-quiet ui-button-small delete-action" aria-describedby="library-static-note">Delete</button></div>
+        <div class="template-preview" hidden><p>Included metrics</p><div><span class="ui-pill">Mood</span><span class="ui-pill">Notes</span><span class="ui-pill">Felt rested</span></div></div>
+      </article>
+      <article class="template-card ui-glass" style="animation-delay: 170ms">
+        <div class="template-card-top"><span class="template-icon" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span><span class="ui-pill">2 metrics</span></div>
+        <h3>Simple journal</h3><p class="template-description">Only the essentials for a quick entry.</p>
+        <div class="template-meta"><span>Last modified</span><time datetime="2026-12-08">8 Dec 2026</time></div>
+        <div class="template-actions ui-divider"><button type="button" class="ui-button ui-button-quiet ui-button-small" aria-describedby="library-static-note">Preview</button><button type="button" class="ui-button ui-button-quiet ui-button-small" aria-describedby="library-static-note">Edit</button><button type="button" class="ui-button ui-button-quiet ui-button-small delete-action" aria-describedby="library-static-note">Delete</button></div>
+        <div class="template-preview" hidden><p>Included metrics</p><div><span class="ui-pill">Recorded at</span><span class="ui-pill">Notes</span></div></div>
+      </article>
+    </div>
+    <!-- Static empty-state variant for the student to connect to real data. -->
+    <div class="ui-empty motion-panel" hidden><div><img src="/images/logo.svg" alt="" /><h3>No templates yet</h3><p>Create a template to give your journal entries a familiar structure.</p><button type="button" class="ui-button ui-button-primary empty-create" aria-describedby="library-static-note">Create template</button></div></div>
+  </section>
+
+  <section class="library-section metric-tab" aria-label="Example metric library"><app-metric-library /></section>
+  <p id="library-static-note" class="ui-preview-note library-note">Static development examples · Tabs only change the visual example. Template actions are not connected.</p>
+</div>

@@ -1,1 +1,21 @@
-<p>custom-metric works!</p>
+<div class="workspace-ui metric-editor-page motion-page">
+  <header class="ui-header motion-title"><div><p class="ui-eyebrow">Metric library · development preview</p><h1>Create custom metric</h1><p class="ui-muted">Define how an observation appears in a journal form.</p></div></header>
+  <section class="editor-panel ui-glass motion-panel" aria-labelledby="metric-editor-title">
+    <div class="editor-heading"><div><p class="ui-eyebrow">Custom metric</p><h2 id="metric-editor-title">New metric</h2><p class="ui-muted">A presentation preview. Nothing entered here is saved.</p></div><span class="ui-pill ui-pill-custom">Preview</span></div>
+    <div class="editor-fields">
+      <div class="ui-field"><label for="metric-name">Metric name</label><input id="metric-name" class="ui-input" type="text" placeholder="Name this observation" /><small>Use a name that will make sense in your journal.</small></div>
+      <div class="ui-field"><label for="metric-description">Description <span class="optional">Optional</span></label><textarea id="metric-description" class="ui-textarea" rows="3" placeholder="A short note about what to record"></textarea></div>
+      <div class="ui-field"><label for="metric-type">Data type</label><select id="metric-type" class="ui-select"><option value="short" selected>Short text</option><option value="long">Long text</option><option value="number">Number</option><option value="boolean">Boolean</option><option value="rating">Rating scale</option><option value="selection">Single selection</option><option value="datetime">Date and time</option></select></div>
+      <!-- CSS displays one static configuration example at a time; it does not create a metric. -->
+      <p class="type-hint type-short">This field appears as a single-line text input.</p>
+      <p class="type-hint type-long">This field appears as a multiline notes area.</p>
+      <div class="ui-field config-field type-number"><label for="metric-unit">Unit <span class="optional">Optional</span></label><input id="metric-unit" class="ui-input" type="text" placeholder="e.g. hours, kg, ml" /><small>Shown beside the recorded value.</small></div>
+      <p class="type-hint type-boolean">This field appears as a yes/no choice in the journal preview.</p>
+      <div class="config-pair type-rating"><div class="ui-field"><label for="rating-min">Minimum</label><input id="rating-min" class="ui-input" type="number" value="1" /></div><div class="ui-field"><label for="rating-max">Maximum</label><input id="rating-max" class="ui-input" type="number" value="5" /></div></div>
+      <div class="ui-field config-field type-selection"><label for="metric-options">Selection options</label><textarea id="metric-options" class="ui-textarea" rows="4" placeholder="One option per line"></textarea><small>These choices appear in the journal field.</small></div>
+      <p class="type-hint type-datetime">This field appears as a date and time control.</p>
+    </div>
+    <div class="editor-actions ui-divider"><button type="button" class="ui-button ui-button-secondary" aria-describedby="metric-static-note">Cancel</button><button type="button" class="ui-button ui-button-primary" aria-describedby="metric-static-note">Save metric</button></div>
+    <p id="metric-static-note" class="ui-preview-note">Static development preview · No metric data is created or saved.</p>
+  </section>
+</div>

@@ -53,6 +53,16 @@ An animation-specific SVG may need compatible outline paths, independently anima
 
 Motion should be distinguishable in three contexts: successful login (one-time signature sequence), navigation (short recurring or interaction-based morph), and elapsed time (quiet visual feedback). Avoid replaying the long login sequence on every navigation or page refresh.
 
+### Application motion language (Phase 6)
+
+The three supplied motion clips inform the relationships between elements: headings settle first, nearby content follows in a short sequence, and lower sections reveal as they enter the viewport. Keep FastingLab's movement quieter than the references and retain the established purple, lavender and pink theme.
+
+- Use shared `--motion-fast`, `--motion-step`, `--motion-enter`, `--motion-ease` and `--motion-soft-ease` variables from `src/app/shared/motion.css`. Routine entrances should use opacity with a short upward translation and very small scale change. Keep the primary heading, main panel and supporting details in a deliberate 0/90/180/270 ms order rather than animating every child independently.
+- Match movement to layout: a Dashboard hero settles as one surface while its key number follows; two-column panels arrive in reading order; questionnaire questions move within a stationary panel; summary sections reveal lower down the page. Scroll reveals apply to sections, never to individual form controls or table rows.
+- Use `motion-title`, `motion-panel`, `motion-detail`, `motion-delay-*` and `motion-scroll` as presentation classes on future screens. Keep the fallback content visible if scroll timelines are unsupported. Avoid repeated entrances while typing, selecting, or returning focus to a field.
+- The authentication intro and successful-login logo sequence retain their own timeline. The floating navigation retains its independent morph and expansion. Routine page motion must not override their transforms or replay them on route changes.
+- Use hover movement sparingly and keep focus states immediate and clearly visible. `prefers-reduced-motion` removes decorative travel and scroll reveals while preserving every control, state change and route.
+
 ## 3. Navigation and screen map
 
 The app is a SPA. Navigation should change the view through Angular routing without full page reloads. Router configuration, links, guards and state transitions are the student's implementation responsibility.

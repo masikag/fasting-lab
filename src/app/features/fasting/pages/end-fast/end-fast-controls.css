@@ -1,0 +1,16 @@
+﻿.choice-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.mood-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.mood-option { position: relative; display: grid; min-height: 112px; place-content: center; gap: 8px; border: 1px solid var(--border); border-radius: 19px; background: color-mix(in srgb, var(--surface) 65%, transparent); color: var(--text); font-size: 13px; font-weight: 700; text-align: center; cursor: pointer; transition: transform var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) ease, background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.mood-option:hover, .rating-option:hover { transform: translateY(-3px); border-color: var(--primary); }
+.mood-option:has(input:checked), .rating-option:has(input:checked) { border-color: var(--primary); background: var(--primary-light); color: var(--primary-hover); box-shadow: 0 10px 24px color-mix(in srgb, var(--primary) 12%, transparent); }
+.mood-option:has(input:focus-visible), .rating-option:has(input:focus-visible) { outline: 3px solid var(--primary); outline-offset: 3px; }
+.mood-option input, .rating-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.mood-emoji { font-size: 27px; line-height: 1; }
+.rating-options { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; }
+.rating-option { position: relative; display: grid; min-height: 51px; place-items: center; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--surface) 65%, transparent); color: var(--text); font-weight: 700; cursor: pointer; transition: transform var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) ease, border-color var(--motion-fast) ease; }
+.rating-ends { display: flex; justify-content: space-between; margin-top: 10px; color: var(--text-muted); font-size: 12px; }
+.text-label { display: flex; justify-content: space-between; max-width: 630px; margin-bottom: 10px; color: var(--text); font-size: 13px; font-weight: 700; }
+.text-label span { color: var(--text-muted); font-weight: 400; }
+textarea { display: block; width: 100%; max-width: 630px; min-height: 130px; padding: 15px 17px; border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--surface) 77%, transparent); color: var(--text); font: inherit; font-size: 14px; resize: vertical; }
+textarea::placeholder { color: var(--text-muted); }
+textarea:focus-visible { border-color: var(--primary); outline: 3px solid var(--primary-light); }

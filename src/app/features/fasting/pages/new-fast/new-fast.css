@@ -1,0 +1,41 @@
+:host { display: block; min-width: 0; }
+.preparation-page { max-width: 1300px; }
+.preparation-heading { max-width: 700px; margin-bottom: 32px; }
+.preparation-heading h1 { margin-bottom: 12px; }
+.preparation-heading > p:last-child { max-width: 650px; margin-bottom: 0; }
+.preparation-layout { display: grid; grid-template-columns: minmax(270px,.7fr) minmax(0,1.3fr); align-items: start; gap: 24px; }
+.step-rail { min-width: 0; padding: 32px; border-radius: 30px; }
+.rail-title { margin-bottom: 24px; color: var(--text); font-size: 17px; font-weight: 700; }
+.step-rail-list { display: grid; gap: 3px; }
+.step-choice label { display: flex; align-items: center; gap: 15px; padding: 12px 10px; border-radius: 17px; color: var(--text-muted); cursor: pointer; transition: background-color var(--motion-step) var(--motion-ease), color var(--motion-step) ease; }
+.step-choice:has(input:checked) label { background: color-mix(in srgb,var(--primary-light) 60%,transparent); color: var(--primary-hover); }
+.step-choice:has(~ .step-choice input:checked) label { color: var(--primary-hover); }
+.step-choice:has(input:focus-visible) label { outline: 3px solid var(--primary); outline-offset: 2px; }
+.step-marker { display: grid; flex: 0 0 39px; width: 39px; height: 39px; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: color-mix(in srgb,var(--surface) 75%,transparent); font-weight: 700; transition: transform var(--motion-step) var(--motion-ease), background-color var(--motion-step) ease; }
+.step-choice:has(input:checked) .step-marker { border-color: var(--primary); background: var(--primary); color: var(--surface); transform: scale(1.08); }
+.step-choice:has(~ .step-choice input:checked) .step-marker { border-color: var(--primary-light); background: var(--primary-light); }
+.step-check,.step-current,.step-complete { display: none; }
+.step-choice:has(~ .step-choice input:checked) .step-number,.step-choice:has(input:checked) .step-upcoming,.step-choice:has(~ .step-choice input:checked) .step-upcoming { display: none; }
+.step-choice:has(~ .step-choice input:checked) .step-check,.step-choice:has(~ .step-choice input:checked) .step-complete,.step-choice:has(input:checked) .step-current { display: block; }
+.step-copy { display: grid; gap: 2px; min-width: 0; }
+.step-copy strong { font-size: 14px; }
+.step-copy small,.rail-note { font-size: 12px; }
+.rail-note { margin: 28px 0 0; padding-top: 19px; border-top: 1px solid var(--border); color: var(--text-muted); }
+.panel-stack { min-width: 0; }
+.step-panel { display: none; min-height: 540px; flex-direction: column; padding: clamp(24px,3.3vw,46px); border-radius: 32px; }
+.preparation-page:has(#prep-step-1:checked) .step-panel[data-step="1"],.preparation-page:has(#prep-step-2:checked) .step-panel[data-step="2"],.preparation-page:has(#prep-step-3:checked) .step-panel[data-step="3"],.preparation-page:has(#prep-step-4:checked) .step-panel[data-step="4"],.preparation-page:has(#prep-step-5:checked) .step-panel[data-step="5"] { display: flex; }
+.step-topline { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--primary-hover); font-size: 12px; font-weight: 700; }
+.step-progress { display: block; width: min(185px,42%); height: 4px; overflow: hidden; border-radius: 99px; background: var(--primary-light); }
+.step-progress span { display: block; height: 100%; border-radius: inherit; background: var(--primary); }
+.step-body { flex: 1; padding: 48px 0 28px; animation: motion-settle var(--motion-step) var(--motion-ease) 90ms both; }
+.step-body h2 { max-width: 620px; margin-bottom: 12px; font-size: clamp(2rem,3.1vw,3.2rem); line-height: 1.12; }
+.step-intro { max-width: 590px; margin-bottom: 30px; font-size: 15px; }
+.prep-fields { display: grid; gap: 21px; }
+.prep-fields .ui-textarea { min-height: 128px; }
+.context-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.full-span { grid-column: 1/-1; }
+.optional { color: var(--text-muted); font-weight: 400; }
+.step-footer { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 23px; border-top: 1px solid var(--border); }
+.step-footer > span:first-child { margin-right: auto; color: var(--text-muted); font-size: 12px; }
+.step-footer label { cursor: pointer; }
+.step-footer .ui-button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }

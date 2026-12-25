@@ -23,8 +23,10 @@ Read `docs/DESIGN.md` before any UI work. It defines the desired screens, naviga
 - add static demo content for visual review, explicitly marked as mock data;
 - document how to integrate the completed presentation into the student's Angular logic.
 
+**Default design implementation boundary:** Use HTML, CSS and SVG for visual work. TypeScript changes are permitted only when essential for visual animation coordination, accessibility, or an explicitly approved technical requirement. Do not implement feature-level Angular functionality or interactive mock business logic without approval. Keep demonstration content static and clearly labeled so the student can implement bindings, state and data flow independently.
+
 Request explicit approval **before**:
-- creating or changing Angular components' TypeScript, inputs/outputs, bindings, directives, event handlers or routes;
+- creating or changing feature-level Angular TypeScript, component inputs/outputs, data bindings, directives, event handlers unrelated to essential animation or accessibility, or routes;
 - changing existing component interfaces, moving files, restructuring folders, installing dependencies or modifying project configuration;
 - changing global theme tokens, adding a new animation library or introducing new reusable components;
 - adding, replacing or substantially editing the original logo asset.

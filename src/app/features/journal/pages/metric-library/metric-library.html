@@ -1,1 +1,22 @@
-<p>metric-library works!</p>
+<div class="workspace-ui metric-library-page motion-page">
+  <header class="ui-header motion-title"><div><p class="ui-eyebrow">My Library · development preview</p><h1>Metric library</h1><p class="ui-muted">A place for your reusable journal observations.</p></div></header>
+  <section class="metric-collection ui-glass motion-panel" aria-labelledby="metric-list-title">
+    <div class="collection-heading"><div><p class="ui-eyebrow">Available fields</p><h2 id="metric-list-title">Metric library</h2></div><button type="button" class="ui-button ui-button-primary" aria-describedby="metric-list-static-note">Create custom metric</button></div>
+    <div class="metric-tools"><div class="ui-field"><label for="metric-search">Search metrics</label><input id="metric-search" class="ui-input" type="search" placeholder="Search name, type or unit" aria-describedby="metric-list-static-note" /></div><button type="button" class="ui-button ui-button-quiet empty-toggle" aria-describedby="metric-list-static-note">Preview empty state</button></div>
+    <div class="metric-list">
+      <article class="metric-row" style="animation-delay: 0ms"><div class="metric-mark" aria-hidden="true">01</div><div class="metric-identity"><h3>Sleep</h3><div class="metric-tags"><span class="ui-pill">Predefined</span><span class="ui-pill">Number</span><span class="ui-pill">hours</span></div></div></article>
+      <article class="metric-row" style="animation-delay: 55ms"><div class="metric-mark" aria-hidden="true">☆</div><div class="metric-identity"><h3>Energy level</h3><div class="metric-tags"><span class="ui-pill">Predefined</span><span class="ui-pill">Rating scale</span></div></div></article>
+      <article class="metric-row" style="animation-delay: 110ms"><div class="metric-mark" aria-hidden="true">Aa</div><div class="metric-identity"><h3>Mood</h3><div class="metric-tags"><span class="ui-pill">Predefined</span><span class="ui-pill">Single selection</span></div></div></article>
+      <article class="metric-row" style="animation-delay: 165ms"><div class="metric-mark" aria-hidden="true">Aa</div><div class="metric-identity"><h3>Notes</h3><div class="metric-tags"><span class="ui-pill">Predefined</span><span class="ui-pill">Long text</span></div></div></article>
+      <article class="metric-row" style="animation-delay: 220ms"><div class="metric-mark" aria-hidden="true">Aa</div><div class="metric-identity"><h3>First meal</h3><div class="metric-tags"><span class="ui-pill">Predefined</span><span class="ui-pill">Short text</span></div></div></article>
+      <article class="metric-row" style="animation-delay: 275ms"><div class="metric-mark" aria-hidden="true">◷</div><div class="metric-identity"><h3>Recorded at</h3><div class="metric-tags"><span class="ui-pill">Predefined</span><span class="ui-pill">Date and time</span></div></div></article>
+      <article class="metric-row" style="animation-delay: 330ms"><div class="metric-mark" aria-hidden="true">Aa</div><div class="metric-identity"><h3>Hydration notes</h3><div class="metric-tags"><span class="ui-pill ui-pill-custom">Custom</span><span class="ui-pill">Long text</span></div></div><div class="metric-actions"><button type="button" class="ui-button ui-button-secondary ui-button-small" aria-describedby="metric-list-static-note">Edit</button><button type="button" class="ui-button ui-button-danger ui-button-small" aria-describedby="metric-list-static-note">Delete</button></div></article>
+      <article class="metric-row" style="animation-delay: 330ms"><div class="metric-mark" aria-hidden="true">✓</div><div class="metric-identity"><h3>Felt rested</h3><div class="metric-tags"><span class="ui-pill ui-pill-custom">Custom</span><span class="ui-pill">Boolean</span></div></div><div class="metric-actions"><button type="button" class="ui-button ui-button-secondary ui-button-small" aria-describedby="metric-list-static-note">Edit</button><button type="button" class="ui-button ui-button-danger ui-button-small" aria-describedby="metric-list-static-note">Delete</button></div></article>
+    </div>
+    <!-- Static empty-state variant for later data integration. -->
+    <div class="ui-empty" hidden><div><img src="/images/logo.svg" alt="" /><h3>No metrics yet</h3><p>Create a custom metric to begin your own journal library.</p></div></div>
+    <p id="metric-list-static-note" class="ui-preview-note">Static development examples · Search, Create, Edit and Delete are not connected.</p>
+  </section>
+  <!-- The editor panel remains as a static variant; the student will control when it appears. -->
+  <section class="embedded-editor motion-panel" hidden aria-label="Metric editor example"><app-custom-metric /></section>
+</div>

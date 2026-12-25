@@ -1,0 +1,35 @@
+﻿:host { display: block; min-width: 0; }
+.reflection-page { max-width: 1300px; margin: 0 auto; padding: 12px 8px 48px; }
+.reflection-heading { max-width: 690px; margin-bottom: 32px; }
+.eyebrow { margin: 0 0 12px; color: var(--primary-hover); font-size: 11px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { color: var(--text); letter-spacing: -.045em; }
+h1 { margin-bottom: 12px; font-size: clamp(2.4rem, 4vw, 4.1rem); line-height: 1.08; }
+.reflection-heading > p:last-child { color: var(--text-muted); line-height: 1.6; }
+.reflection-layout { display: grid; grid-template-columns: minmax(270px, .7fr) minmax(0, 1.3fr); align-items: start; gap: 24px; }
+.glass-panel { min-width: 0; border: 1px solid color-mix(in srgb, var(--surface) 80%, var(--border)); background: color-mix(in srgb, var(--surface) 72%, transparent); box-shadow: 0 20px 52px color-mix(in srgb, var(--primary) 9%, transparent), inset 0 1px 0 var(--surface); backdrop-filter: blur(18px) saturate(120%); -webkit-backdrop-filter: blur(18px) saturate(120%); }
+.steps-panel { padding: 32px; border-radius: 30px; }
+.rail-title { margin-bottom: 24px; color: var(--text); font-size: 17px; font-weight: 700; }
+.step-list { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.step-list li { position: relative; display: flex; align-items: center; gap: 15px; padding: 12px 10px; border-radius: 17px; color: var(--text-muted); transition: background-color var(--motion-step) var(--motion-ease), color var(--motion-step) ease; }
+.step-list li:not(:last-child)::after { position: absolute; top: 54px; left: 29px; width: 1px; height: 15px; background: var(--border); content: ''; }
+.step-list li.is-current { background: color-mix(in srgb, var(--primary-light) 60%, transparent); color: var(--primary-hover); }
+.step-list li.is-complete { color: var(--primary-hover); }
+.step-marker { display: grid; flex: 0 0 39px; width: 39px; height: 39px; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: color-mix(in srgb, var(--surface) 75%, transparent); color: var(--text-muted); font-weight: 700; transition: background-color var(--motion-step) ease, transform var(--motion-step) var(--motion-ease); }
+.is-current .step-marker { border-color: var(--primary); background: var(--primary); color: var(--surface); transform: scale(1.08); }
+.is-complete .step-marker { border-color: var(--primary-light); background: var(--primary-light); color: var(--primary-hover); }
+.step-copy { display: grid; gap: 2px; }
+.step-copy strong { font-size: 14px; font-weight: 700; }
+.step-copy small, .rail-note { font-size: 12px; }
+.rail-note { margin: 28px 0 0; padding-top: 19px; border-top: 1px solid var(--border); color: var(--text-muted); }
+.question-panel { display: flex; min-height: 540px; flex-direction: column; padding: clamp(24px, 3.3vw, 46px); border-radius: 32px; }
+.question-topline { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--primary-hover); font-size: 12px; font-weight: 700; }
+.question-progress { display: block; width: min(185px, 42%); height: 4px; overflow: hidden; border-radius: 99px; background: var(--primary-light); }
+.question-progress span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width var(--motion-step) var(--motion-ease); }
+.question-stage { flex: 1; transition: opacity 140ms ease, transform 140ms ease; }
+.question-stage.is-transitioning { opacity: 0; transform: translateY(-9px); }
+.question-content { padding: 48px 0 28px; animation: question-arrive 420ms var(--motion-ease) both; }
+.question-content[hidden] { display: none; }
+@keyframes question-arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.question-content h2 { max-width: 620px; margin-bottom: 12px; font-size: clamp(2rem, 3.1vw, 3.2rem); line-height: 1.12; }
+.question-help { max-width: 550px; margin-bottom: 30px; color: var(--text-muted); font-size: 15px; line-height: 1.6; }

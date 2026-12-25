@@ -1,1 +1,40 @@
-<p>history works!</p>
+<div class="workspace-ui history-page motion-page">
+  <header class="ui-header motion-title">
+    <div><p class="ui-eyebrow">Completed sessions · example data</p><h1>History</h1><p class="ui-muted">A chronological record of your sessions, journal entries and reflections.</p></div>
+    <span class="history-count">3 recorded sessions</span>
+  </header>
+
+  <section class="history-filters ui-glass motion-panel motion-delay-1" aria-label="History controls">
+    <div class="ui-field filter-search"><label for="history-search">Search sessions</label><input id="history-search" class="ui-input" type="search" placeholder="Search session notes or templates" /></div>
+    <div class="ui-field"><label for="history-from">From</label><input id="history-from" class="ui-input" type="date" /></div>
+    <div class="ui-field"><label for="history-to">To</label><input id="history-to" class="ui-input" type="date" /></div>
+    <div class="ui-field"><label for="history-sort">Sort by</label><select id="history-sort" class="ui-select"><option>Most recent first</option><option>Oldest first</option></select></div>
+    <p class="filter-note">Visual controls only. Search, date range and sorting are not connected.</p>
+  </section>
+
+  <div class="history-section-heading motion-detail motion-delay-2"><div><p class="ui-eyebrow">Session archive</p><h2>Completed sessions</h2></div><p>Newest to oldest · static examples</p></div>
+  <section class="session-grid" aria-label="Example completed sessions">
+    <article class="session-card session-featured ui-glass motion-panel motion-delay-1">
+      <div class="card-top"><span class="ui-pill">21 Dec 2026</span><img src="/images/logo.svg" alt="" aria-hidden="true" /></div>
+      <p class="card-kicker">Recorded duration</p><h3>16 h 30 min</h3>
+      <dl class="session-facts"><div><dt>Started</dt><dd><time datetime="2026-12-20T19:00">20 Dec · 19:00</time></dd></div><div><dt>Ended</dt><dd><time datetime="2026-12-21T11:30">21 Dec · 11:30</time></dd></div><div><dt>Journal template</dt><dd>Daily check-in</dd></div><div><dt>Journal entries</dt><dd>3 recorded</dd></div><div><dt>Recorded mood</dt><dd>Content</dd></div></dl>
+      <div class="card-footer"><span>Completed session</span><button type="button" class="ui-button ui-button-secondary" aria-describedby="history-static-note">View summary <span aria-hidden="true">&nearr;</span></button></div>
+    </article>
+    <article class="session-card ui-glass motion-panel motion-delay-2">
+      <div class="card-top"><span class="ui-pill">17 Dec 2026</span><img src="/images/logo.svg" alt="" aria-hidden="true" /></div>
+      <p class="card-kicker">Recorded duration</p><h3>14 h 10 min</h3>
+      <dl class="session-facts"><div><dt>Started</dt><dd><time datetime="2026-12-16T20:20">16 Dec · 20:20</time></dd></div><div><dt>Ended</dt><dd><time datetime="2026-12-17T10:30">17 Dec · 10:30</time></dd></div><div><dt>Journal template</dt><dd>Quiet reflection</dd></div><div><dt>Journal entries</dt><dd>2 recorded</dd></div><div><dt>Recorded mood</dt><dd>Calm</dd></div></dl>
+      <div class="card-footer"><span>Completed session</span><button type="button" class="ui-button ui-button-secondary" aria-describedby="history-static-note">View summary <span aria-hidden="true">&nearr;</span></button></div>
+    </article>
+    <article class="session-card ui-glass motion-panel motion-delay-3">
+      <div class="card-top"><span class="ui-pill">9 Dec 2026</span><img src="/images/logo.svg" alt="" aria-hidden="true" /></div>
+      <p class="card-kicker">Recorded duration</p><h3>12 h 45 min</h3>
+      <dl class="session-facts"><div><dt>Started</dt><dd><time datetime="2026-12-08T19:15">8 Dec · 19:15</time></dd></div><div><dt>Ended</dt><dd><time datetime="2026-12-09T08:00">9 Dec · 08:00</time></dd></div><div><dt>Journal template</dt><dd>Simple journal</dd></div><div><dt>Journal entries</dt><dd>1 recorded</dd></div><div><dt>Recorded mood</dt><dd>Not recorded</dd></div></dl>
+      <div class="card-footer"><span>Completed session</span><button type="button" class="ui-button ui-button-secondary" aria-describedby="history-static-note">View summary <span aria-hidden="true">&nearr;</span></button></div>
+    </article>
+  </section>
+
+  <!-- Static empty-state variant for the student to show when there are no completed sessions. -->
+  <section class="ui-empty history-empty" aria-label="No completed sessions" hidden><div><img src="/images/logo.svg" alt="" /><h2>No completed sessions yet</h2><p>When you finish a session, its timeline and journal record will appear here.</p></div></section>
+  <p id="history-static-note" class="ui-preview-note">Static development examples · Filters and summary actions are not connected to session data or routes.</p>
+</div>

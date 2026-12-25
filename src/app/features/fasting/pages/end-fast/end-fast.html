@@ -1,1 +1,73 @@
-<p>end-fast works!</p>
+<div class="reflection-page motion-page">
+  <header class="reflection-heading motion-title">
+    <p class="eyebrow">End fast · reflection preview</p>
+    <h1>A moment to reflect</h1>
+    <p>Your session can end independently of this optional questionnaire. Record only what you would like to remember.</p>
+  </header>
+
+  <div class="reflection-layout">
+    <aside class="steps-panel glass-panel motion-panel motion-delay-1" aria-label="Reflection progress">
+      <p class="rail-title">Your reflection</p>
+      <ol class="step-list">
+        <li [class.is-current]="step() === 0" [class.is-complete]="step() > 0" [attr.aria-current]="step() === 0 ? 'step' : null"><span class="step-marker" aria-hidden="true">{{ step() > 0 ? '✓' : '1' }}</span><span class="step-copy"><strong>Mood</strong><small>{{ step() === 0 ? 'Current step' : 'Reviewed' }}</small></span></li>
+        <li [class.is-current]="step() === 1" [class.is-complete]="step() > 1" [attr.aria-current]="step() === 1 ? 'step' : null"><span class="step-marker" aria-hidden="true">{{ step() > 1 ? '✓' : '2' }}</span><span class="step-copy"><strong>Enjoyment</strong><small>{{ step() === 1 ? 'Current step' : step() > 1 ? 'Reviewed' : 'To review' }}</small></span></li>
+        <li [class.is-current]="step() === 2" [class.is-complete]="step() > 2" [attr.aria-current]="step() === 2 ? 'step' : null"><span class="step-marker" aria-hidden="true">{{ step() > 2 ? '✓' : '3' }}</span><span class="step-copy"><strong>Followed goals</strong><small>{{ step() === 2 ? 'Current step' : step() > 2 ? 'Reviewed' : 'To review' }}</small></span></li>
+        <li [class.is-current]="step() === 3" [class.is-complete]="step() > 3" [attr.aria-current]="step() === 3 ? 'step' : null"><span class="step-marker" aria-hidden="true">{{ step() > 3 ? '✓' : '4' }}</span><span class="step-copy"><strong>First meal</strong><small>{{ step() === 3 ? 'Current step' : step() > 3 ? 'Reviewed' : 'To review' }}</small></span></li>
+        <li [class.is-current]="step() === 4" [attr.aria-current]="step() === 4 ? 'step' : null"><span class="step-marker" aria-hidden="true">5</span><span class="step-copy"><strong>Experience</strong><small>{{ step() === 4 ? 'Current step' : 'To review' }}</small></span></li>
+      </ol>
+      <p class="rail-note">Step {{ step() + 1 }} of 5 · Answers are optional</p>
+    </aside>
+
+    <section #questionPanel class="question-panel glass-panel motion-panel motion-delay-2" [attr.aria-labelledby]="'question-title-' + step()">
+      <div class="question-topline"><span>Question {{ step() + 1 }} / 5</span><span class="question-progress" aria-hidden="true"><span [style.width.%]="((step() + 1) / 5) * 100"></span></span></div>
+      <div class="question-stage" [class.is-transitioning]="transitioning()" aria-live="polite">
+            <div class="question-content" [hidden]="step() !== 0">
+              <p class="eyebrow">Check in with yourself</p><h2 id="question-title-0" tabindex="-1">How are you feeling?</h2>
+              <p class="question-help">Choose the word that feels closest. There is no expected answer.</p>
+              <fieldset class="choice-fieldset"><legend class="visually-hidden">Mood</legend><div class="mood-options">
+                <label class="mood-option"><input type="radio" name="reflection-mood" value="calm" /><span class="mood-emoji" aria-hidden="true">😌</span><span>Calm</span></label>
+                <label class="mood-option"><input type="radio" name="reflection-mood" value="content" /><span class="mood-emoji" aria-hidden="true">🙂</span><span>Content</span></label>
+                <label class="mood-option"><input type="radio" name="reflection-mood" value="neutral" /><span class="mood-emoji" aria-hidden="true">😐</span><span>Neutral</span></label>
+                <label class="mood-option"><input type="radio" name="reflection-mood" value="tired" /><span class="mood-emoji" aria-hidden="true">😴</span><span>Tired</span></label>
+                <label class="mood-option"><input type="radio" name="reflection-mood" value="uneasy" /><span class="mood-emoji" aria-hidden="true">😟</span><span>Uneasy</span></label>
+              </div></fieldset>
+            </div>
+            <div class="question-content" [hidden]="step() !== 1">
+              <p class="eyebrow">Your experience</p><h2 id="question-title-1" tabindex="-1">How much did you enjoy it?</h2>
+              <p class="question-help">Select a number from 1 to 10, or leave this unanswered.</p>
+              <fieldset class="choice-fieldset"><legend class="visually-hidden">Enjoyment rating, 1 to 10</legend><div class="rating-options">
+                <label class="rating-option"><input type="radio" name="reflection-enjoyment" value="1" /><span>1</span></label><label class="rating-option"><input type="radio" name="reflection-enjoyment" value="2" /><span>2</span></label><label class="rating-option"><input type="radio" name="reflection-enjoyment" value="3" /><span>3</span></label><label class="rating-option"><input type="radio" name="reflection-enjoyment" value="4" /><span>4</span></label><label class="rating-option"><input type="radio" name="reflection-enjoyment" value="5" /><span>5</span></label><label class="rating-option"><input type="radio" name="reflection-enjoyment" value="6" /><span>6</span></label><label class="rating-option"><input type="radio" name="reflection-enjoyment" value="7" /><span>7</span></label><label class="rating-option"><input type="radio" name="reflection-enjoyment" value="8" /><span>8</span></label><label class="rating-option"><input type="radio" name="reflection-enjoyment" value="9" /><span>9</span></label><label class="rating-option"><input type="radio" name="reflection-enjoyment" value="10" /><span>10</span></label>
+              </div><div class="rating-ends"><span>Not much</span><span>Very much</span></div></fieldset>
+            </div>
+            <div class="question-content" [hidden]="step() !== 2">
+              <p class="eyebrow">Your intentions</p><h2 id="question-title-2" tabindex="-1">How closely did you follow your goals?</h2>
+              <p class="question-help">A neutral note for your journal, not a score of success or failure.</p>
+              <fieldset class="choice-fieldset"><legend class="visually-hidden">Followed goals rating, 1 to 10</legend><div class="rating-options">
+                <label class="rating-option"><input type="radio" name="reflection-goals" value="1" /><span>1</span></label><label class="rating-option"><input type="radio" name="reflection-goals" value="2" /><span>2</span></label><label class="rating-option"><input type="radio" name="reflection-goals" value="3" /><span>3</span></label><label class="rating-option"><input type="radio" name="reflection-goals" value="4" /><span>4</span></label><label class="rating-option"><input type="radio" name="reflection-goals" value="5" /><span>5</span></label><label class="rating-option"><input type="radio" name="reflection-goals" value="6" /><span>6</span></label><label class="rating-option"><input type="radio" name="reflection-goals" value="7" /><span>7</span></label><label class="rating-option"><input type="radio" name="reflection-goals" value="8" /><span>8</span></label><label class="rating-option"><input type="radio" name="reflection-goals" value="9" /><span>9</span></label><label class="rating-option"><input type="radio" name="reflection-goals" value="10" /><span>10</span></label>
+              </div><div class="rating-ends"><span>Not closely</span><span>Very closely</span></div></fieldset>
+            </div>
+            <div class="question-content" [hidden]="step() !== 3">
+              <p class="eyebrow">First meal</p><h2 id="question-title-3" tabindex="-1">What was your first meal?</h2>
+              <p class="question-help">Record what you used to break the fast, if you want to.</p>
+              <label class="text-label" for="reflection-meal">Meal description <span>Optional</span></label>
+              <textarea id="reflection-meal" rows="4" placeholder="For example, a meal you would like to remember"></textarea>
+            </div>
+            <div class="question-content" [hidden]="step() !== 4">
+              <p class="eyebrow">Looking back</p><h2 id="question-title-4" tabindex="-1">What would you like to remember?</h2>
+              <p class="question-help">A few words about your experience are enough.</p>
+              <label class="text-label" for="reflection-notes">Experience notes <span>Optional</span></label>
+              <textarea id="reflection-notes" rows="6" placeholder="Write your observations here…"></textarea>
+            </div>
+      </div>
+      <div class="question-footer">
+        <button type="button" class="quiet-action" aria-describedby="reflection-static-note">Skip / Finish later</button>
+        <div class="step-actions">
+          <button type="button" class="secondary-action" [disabled]="step() === 0" (click)="goToStep(step() - 1)">Back</button>
+          <button type="button" class="primary-action" [hidden]="step() === 4" (click)="goToStep(step() + 1)">Next <span aria-hidden="true">→</span></button>
+          <button type="button" class="primary-action" [hidden]="step() !== 4" aria-describedby="reflection-static-note">Save reflection</button>
+        </div>
+      </div>
+      <p id="reflection-static-note" class="preview-note">Development preview · Answers are not saved. Skip and Save are static actions.</p>
+    </section>
+  </div>
+</div>

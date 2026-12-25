@@ -1,0 +1,14 @@
+.configure-area { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 9px; padding: 14px; border-radius: 12px; background: color-mix(in srgb, var(--primary-light) 44%, transparent); animation: motion-settle var(--motion-step) var(--motion-ease) both; }
+.configure-area p { grid-column: 1 / -1; margin: 0; color: var(--text-muted); font-size: 11px; }
+.preview-form { padding: 20px; border: 1px solid var(--border); border-radius: 20px; background: color-mix(in srgb, var(--surface) 72%, transparent); }
+.preview-form-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.preview-form-top > span:last-child { color: var(--text-muted); font-size: 11px; }
+.preview-form h3 { margin-bottom: 21px; font-size: 1.2rem; }
+.preview-field { margin-bottom: 17px; animation: motion-settle var(--motion-step) var(--motion-ease) both; }
+.number-field { display: flex; align-items: center; gap: 8px; }
+.number-field span { min-width: 38px; color: var(--text-muted); font-size: 12px; }
+.boolean-field { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; cursor: pointer; }
+.boolean-field input { width: 18px; height: 18px; accent-color: var(--primary); }
+.preview-save { width: 100%; margin-top: 4px; }
+@media (max-width: 600px) { .configure-area { grid-template-columns: 1fr; } .preview-form { padding: 17px; } }
+@media (prefers-reduced-motion: reduce) { .configure-area, .preview-field { animation: none; } }

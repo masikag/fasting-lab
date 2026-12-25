@@ -1,6 +1,15 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
+@import './app/shared/motion.css';
+@import './app/shared/workspace-ui.css';
+@import './app/features/fasting/pages/new-fast/new-fast-details.css';
 
-@import 'bootstrap/dist/css/bootstrap.min.css';
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/DMSans-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
 
 :root {
   /* Color palette */

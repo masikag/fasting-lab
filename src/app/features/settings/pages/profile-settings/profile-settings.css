@@ -1,0 +1,4 @@
+.profile-panel { min-height: 100%; padding: 29px; }
+.profile-fields { display: grid; gap: 17px; }
+.settings-actions { margin-top: 25px; padding-top: 22px; border-top: 1px solid var(--border); }
+@media (max-width: 600px) { .profile-panel { padding: 22px 18px; } }

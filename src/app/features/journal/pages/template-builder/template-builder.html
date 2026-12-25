@@ -1,1 +1,67 @@
-<p>journal-builder works!</p>
+<div class="workspace-ui builder-page motion-page">
+  <!-- Static visual variants. Angular route mode and template data are student integration work. -->
+  <div class="builder-static-choices" role="group" aria-label="Static template examples">
+    <span>Development preview · visual examples</span>
+    <input class="visually-hidden" type="radio" name="builder-example" id="builder-example-new" checked />
+    <label for="builder-example-new">New template</label>
+    <input class="visually-hidden" type="radio" name="builder-example" id="builder-example-edit" />
+    <label for="builder-example-edit">Edit template</label>
+  </div>
+  <header class="ui-header motion-title"><div><p class="ui-eyebrow">Journal design · development preview</p><h1><span class="builder-new-only">Template builder</span><span class="builder-edit-only">Edit template</span></h1><p class="ui-muted">Arrange fields into a journal that fits the way you record observations.</p></div><div class="header-actions"><button type="button" class="ui-button ui-button-secondary" aria-describedby="builder-static-note">Cancel</button><button type="button" class="ui-button ui-button-primary" aria-describedby="builder-static-note">Save template</button></div></header>
+
+  <div class="mobile-tabs" role="group" aria-label="Builder sections">
+    <input class="visually-hidden" type="radio" name="builder-panel" id="mobile-library" />
+    <label for="mobile-library">Library</label>
+    <input class="visually-hidden" type="radio" name="builder-panel" id="mobile-builder" checked />
+    <label for="mobile-builder">Builder</label>
+    <input class="visually-hidden" type="radio" name="builder-panel" id="mobile-preview" />
+    <label for="mobile-preview">Preview</label>
+  </div>
+
+  <div class="builder-grid">
+    <section id="library-pane" class="builder-pane metric-picker ui-glass motion-panel motion-delay-1" aria-labelledby="builder-library-title">
+      <div class="pane-heading"><p class="ui-eyebrow">01 / Choose</p><h2 id="builder-library-title">Metric library</h2><p class="ui-muted">Add fields to your template.</p></div>
+      <div class="ui-field picker-search"><label for="builder-metric-search">Search metrics</label><input id="builder-metric-search" class="ui-input" type="search" placeholder="Find a metric" aria-describedby="builder-static-note" /></div>
+      <div class="available-list">
+        <article class="available-card"><div><h3>Energy level</h3><span>Rating scale</span></div><button type="button" class="add-button" aria-label="Add Energy level (static example)" aria-describedby="builder-static-note">+</button></article>
+        <article class="available-card"><div><h3>First meal</h3><span>Short text</span></div><button type="button" class="add-button" aria-label="Add First meal (static example)" aria-describedby="builder-static-note">+</button></article>
+        <article class="available-card"><div><h3>Felt rested</h3><span>Boolean</span></div><button type="button" class="add-button" aria-label="Add Felt rested (static example)" aria-describedby="builder-static-note">+</button></article>
+        <article class="available-card"><div><h3>Recorded at</h3><span>Date and time</span></div><button type="button" class="add-button" aria-label="Add Recorded at (static example)" aria-describedby="builder-static-note">+</button></article>
+        <article class="available-card"><div><h3>Water intake</h3><span>Number · ml</span></div><button type="button" class="add-button" aria-label="Add Water intake (static example)" aria-describedby="builder-static-note">+</button></article>
+        <div class="picker-empty" hidden>All example metrics have been added.</div>
+      </div>
+      <button type="button" class="ui-button ui-button-secondary create-metric" aria-describedby="builder-static-note">Create custom metric</button>
+    </section>
+
+    <section id="builder-pane" class="builder-pane form-builder ui-glass motion-panel motion-delay-2" aria-labelledby="builder-form-title">
+      <div class="pane-heading"><p class="ui-eyebrow">02 / Arrange</p><h2 id="builder-form-title">Form builder</h2><p class="ui-muted">Move fields into your preferred order.</p></div>
+      <div class="template-details builder-new-only"><div class="ui-field"><label for="builder-name-new">Template name</label><input id="builder-name-new" class="ui-input" type="text" placeholder="Name this template" /></div><div class="ui-field"><label for="builder-description-new">Description <span class="optional">Optional</span></label><textarea id="builder-description-new" class="ui-textarea" rows="2" placeholder="What is this template for?"></textarea></div></div>
+      <div class="template-details builder-edit-only"><div class="ui-field"><label for="builder-name-edit">Template name</label><input id="builder-name-edit" class="ui-input" type="text" value="Daily check-in" /></div><div class="ui-field"><label for="builder-description-edit">Description <span class="optional">Optional</span></label><textarea id="builder-description-edit" class="ui-textarea" rows="2">A short record of sleep, energy and mood.</textarea></div></div>
+      <div class="selected-heading"><h3>Selected metrics <span>3</span></h3><p>Example order · connect reorder controls in Angular.</p></div>
+      <ol class="selected-list">
+        <li class="selected-item">
+          <div class="selected-main"><span class="drag-handle" aria-hidden="true">⋮⋮</span><span class="order-number">1</span><div class="selected-name"><strong>Sleep</strong><small>Number · hours</small></div><button type="button" class="icon-action" disabled aria-label="Move Sleep up">↑</button><button type="button" class="icon-action" aria-label="Move Sleep down (static example)" aria-describedby="builder-static-note">↓</button></div>
+          <div class="selected-actions"><button type="button" class="ui-button ui-button-quiet ui-button-small" aria-describedby="builder-static-note">Configure</button><button type="button" class="ui-button ui-button-quiet ui-button-small remove-action" aria-describedby="builder-static-note">Remove</button></div>
+          <div class="configure-area" hidden><div class="ui-field"><label for="config-label-sleep">Display label</label><input id="config-label-sleep" class="ui-input" type="text" value="Sleep" /></div><div class="ui-field"><label for="config-help-sleep">Help text <span class="optional">Optional</span></label><input id="config-help-sleep" class="ui-input" type="text" placeholder="A short hint for the journal form" /></div><p>Configuration controls are visual examples only.</p></div>
+        </li>
+        <li class="selected-item"><div class="selected-main"><span class="drag-handle" aria-hidden="true">⋮⋮</span><span class="order-number">2</span><div class="selected-name"><strong>Mood</strong><small>Single selection</small></div><button type="button" class="icon-action" aria-label="Move Mood up (static example)" aria-describedby="builder-static-note">↑</button><button type="button" class="icon-action" aria-label="Move Mood down (static example)" aria-describedby="builder-static-note">↓</button></div><div class="selected-actions"><button type="button" class="ui-button ui-button-quiet ui-button-small" aria-describedby="builder-static-note">Configure</button><button type="button" class="ui-button ui-button-quiet ui-button-small remove-action" aria-describedby="builder-static-note">Remove</button></div></li>
+        <li class="selected-item"><div class="selected-main"><span class="drag-handle" aria-hidden="true">⋮⋮</span><span class="order-number">3</span><div class="selected-name"><strong>Notes</strong><small>Long text</small></div><button type="button" class="icon-action" aria-label="Move Notes up (static example)" aria-describedby="builder-static-note">↑</button><button type="button" class="icon-action" disabled aria-label="Move Notes down">↓</button></div><div class="selected-actions"><button type="button" class="ui-button ui-button-quiet ui-button-small" aria-describedby="builder-static-note">Configure</button><button type="button" class="ui-button ui-button-quiet ui-button-small remove-action" aria-describedby="builder-static-note">Remove</button></div></li>
+      </ol>
+      <div class="ui-empty builder-empty" hidden><div><img src="/images/logo.svg" alt="" /><h3>Your form is empty</h3><p>Add a metric from the library to begin.</p></div></div>
+    </section>
+
+    <section id="preview-pane" class="builder-pane live-preview ui-glass motion-panel motion-delay-3" aria-labelledby="builder-preview-title">
+      <div class="pane-heading"><p class="ui-eyebrow">03 / Review</p><h2 id="builder-preview-title">Live preview</h2><p class="ui-muted">How a journal entry could look.</p></div>
+      <div class="preview-form"><div class="preview-form-top"><span class="ui-pill ui-pill-custom">Non-persisting preview</span><span>Example · 24 Dec 2026</span></div><h3><span class="builder-new-only">Your journal form</span><span class="builder-edit-only">Daily check-in</span></h3>
+        <div class="ui-field preview-field"><label for="preview-sleep">Sleep</label><div class="number-field"><input id="preview-sleep" class="ui-input" type="number" placeholder="0" /><span>hours</span></div></div>
+        <div class="ui-field preview-field"><label for="preview-mood">Mood</label><select id="preview-mood" class="ui-select"><option value="">Choose an option</option><option>Calm</option><option>Neutral</option><option>Restless</option></select></div>
+        <div class="ui-field preview-field"><label for="preview-notes">Notes</label><textarea id="preview-notes" class="ui-textarea" rows="3" placeholder="Write your observation"></textarea></div>
+        <button type="button" class="ui-button ui-button-primary preview-save" disabled>Save entry · preview</button>
+      </div>
+      <p class="ui-preview-note">The field layout and order are static examples. They do not collect or save entries.</p>
+    </section>
+  </div>
+  <!-- Static editor variant for the student to connect to the Create custom metric action. -->
+  <section class="builder-editor motion-panel" hidden aria-label="Custom metric editor example"><app-custom-metric /></section>
+  <p id="builder-static-note" class="ui-preview-note builder-feedback">Static development preview · Search, metric actions, configuration and template actions are not connected.</p>
+</div>

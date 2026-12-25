@@ -1,46 +1,217 @@
+:host {
+  display: contents;
+}
+
 .app-navigation {
+  --nav-size: 80px;
+  position: fixed;
+  z-index: 1000;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 50%;
+  width: var(--nav-size);
+  transform: translateX(-50%);
+  transition: width 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-navigation.is-open {
+  width: min(660px, calc(100vw - 48px));
+}
+
+.nav-surface {
+  position: relative;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  height: var(--nav-size);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--surface) 82%, var(--primary-light));
+  border-radius: 999px;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--surface) 88%, transparent),
+    color-mix(in srgb, var(--primary-light) 70%, transparent));
+  box-shadow:
+    0 16px 42px color-mix(in srgb, var(--primary) 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  transition: height 440ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 440ms ease;
+}
+
+.nav-surface::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 43%, transparent), transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.nav-toggle {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 var(--nav-size);
+  place-items: center;
+  width: var(--nav-size);
+  height: var(--nav-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle::before {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid color-mix(in srgb, var(--primary) 19%, transparent);
+  border-radius: 50%;
+  content: '';
+  transition: transform 280ms ease, border-color 280ms ease, background-color 280ms ease;
+}
+
+.nav-toggle:hover::before,
+.is-open .nav-toggle::before {
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  background: color-mix(in srgb, var(--primary-light) 45%, transparent);
+  transform: scale(1.05);
+}
+
+.nav-toggle:focus-visible,
+.nav-item:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: -5px;
+}
+
+.nav-symbol {
+  position: relative;
+  width: 40px;
+  height: 48px;
+  overflow: visible;
+}
+
+.nav-items {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+  padding-right: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-12px);
+  transition: opacity 230ms ease, transform 300ms ease, visibility 0s linear 230ms;
+}
+
+.is-open .nav-items {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition-delay: 130ms, 130ms, 0s;
+}
+
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
   gap: 8px;
-  height: 100%;
-  padding: 20px 12px;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-}
-
-.app-navigation a {
-  padding: 12px 16px;
-  border-radius: 10px;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
   color: var(--text-muted);
-  font-weight: 500;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
-.app-navigation a:hover,
-.app-navigation a.active {
+.nav-item svg {
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-item:hover,
+.nav-item[aria-current='page'] {
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-hover);
 }
 
-/* Mobile navigation */
-@media (max-width: 767.98px) {
+.nav-item:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 520px) {
   .app-navigation {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: auto;
-    flex-direction: row;
-    justify-content: space-around;
-    padding: 8px;
-    padding-bottom: calc(8px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--border);
-    z-index: 1000;
+    --nav-size: 72px;
+    bottom: max(14px, env(safe-area-inset-bottom));
   }
 
-  .app-navigation a {
-    flex: 1;
-    text-align: center;
-    font-size: 12px;
-    padding: 12px 4px;
+  .app-navigation.is-open {
+    width: calc(100vw - 20px);
+  }
+
+  .is-open .nav-surface {
+    height: 138px;
+    border-radius: 30px;
+  }
+
+  .nav-symbol {
+    width: 36px;
+    height: 44px;
+  }
+
+  .nav-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    padding-right: 8px;
+  }
+
+  .nav-item {
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 48px;
+    gap: 6px;
+    padding: 8px;
+    font-size: 12.5px;
+  }
+
+  .nav-item svg {
+    flex-basis: 17px;
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-navigation,
+  .nav-surface,
+  .nav-toggle::before,
+  .nav-items,
+  .nav-item {
+    transition: none;
+  }
+
+  .nav-item:hover {
+    transform: none;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .nav-surface {
+    background: color-mix(in srgb, var(--surface) 92%, var(--primary-light));
   }
 }

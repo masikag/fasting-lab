@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { CustomMetric } from '../custom-metric/custom-metric';
 
 @Component({
   selector: 'app-template-builder',
-  imports: [],
+  imports: [CustomMetric],
   templateUrl: './template-builder.html',
-  styleUrl: './template-builder.css',
+  styleUrls: ['./template-builder.css', './template-builder-selected.css', './template-builder-fields.css'],
 })
 export class TemplateBuilder {}

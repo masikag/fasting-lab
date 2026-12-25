@@ -1,1 +1,53 @@
-<p>fast-summary works!</p>
+<div class="summary-page motion-page">
+  <header class="summary-header motion-title">
+    <div><p class="eyebrow">Completed session · example data</p><h1>Fast summary</h1><p>A clear record of your time, observations and reflection.</p></div>
+    <div class="summary-duration" aria-label="Example recorded duration: 16 hours and 30 minutes"><span>Recorded duration</span><strong>16<span>h</span> 30<span>m</span></strong></div>
+  </header>
+
+  <section class="overview-panel glass-panel motion-panel motion-delay-1" aria-labelledby="overview-title">
+    <div class="section-heading"><div><p class="eyebrow">01 / Session</p><h2 id="overview-title">Session overview</h2></div><span class="section-mark" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span></div>
+    <dl class="overview-facts">
+      <div><dt>Actual start</dt><dd><time datetime="2026-12-20T19:00">20 Dec 2026 <span>19:00</span></time></dd></div>
+      <div><dt>Actual end</dt><dd><time datetime="2026-12-21T11:30">21 Dec 2026 <span>11:30</span></time></dd></div>
+      <div><dt>Total duration</dt><dd>16 h 30 min</dd></div>
+    </dl>
+  </section>
+
+  <section class="preparation-panel glass-panel motion-scroll" aria-labelledby="preparation-title">
+    <div class="section-heading"><div><p class="eyebrow">02 / Preparation</p><h2 id="preparation-title">Before the session</h2></div></div>
+    <p class="section-intro">Context recorded before this example session began.</p>
+    <dl class="preparation-facts">
+      <div><dt>Goal or reason</dt><dd>Make space for reflection</dd></div>
+      <div><dt>Last meal</dt><dd><time datetime="2026-12-20T18:15">20 Dec 2026 · 18:15</time><span>Evening meal at home</span></dd></div>
+      <div><dt>Dietary context</dt><dd>Usual meals throughout the day</dd></div>
+      <div><dt>Physical activity</dt><dd>A gentle afternoon walk</dd></div>
+      <div><dt>Additional observations</dt><dd>A calm day with time to rest</dd></div>
+      <div><dt>Journal template</dt><dd>Daily check-in</dd></div>
+    </dl>
+  </section>
+
+  <div class="summary-grid">
+    <section class="journal-panel glass-panel motion-scroll" aria-labelledby="journal-title">
+      <div class="section-heading"><div><p class="eyebrow">03 / Journal</p><h2 id="journal-title">Journal data</h2></div><button type="button" class="text-action" aria-describedby="summary-preview-note">See all entries <span aria-hidden="true">↗</span></button></div>
+      <p class="section-intro">Observations recorded during this session.</p>
+      <div class="table-scroll"><table><caption class="visually-hidden">Example journal entries with dates, metrics and units</caption><thead><tr><th scope="col">Recorded</th><th scope="col">Metric</th><th scope="col">Value</th></tr></thead><tbody>
+        <tr><td><time datetime="2026-12-20T21:15">20 Dec · 21:15</time></td><td>Energy level</td><td>3 / 5</td></tr>
+        <tr><td><time datetime="2026-12-21T07:40">21 Dec · 07:40</time></td><td>Sleep</td><td>7.5 hours</td></tr>
+        <tr><td><time datetime="2026-12-21T09:10">21 Dec · 09:10</time></td><td>Mood</td><td>Calm</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="reflection-panel glass-panel motion-scroll" aria-labelledby="reflection-title">
+      <div class="section-heading"><div><p class="eyebrow">04 / Reflection</p><h2 id="reflection-title">Looking back</h2></div></div>
+      <dl class="reflection-facts">
+        <div><dt>Mood</dt><dd><span aria-hidden="true">🙂</span> Content</dd></div>
+        <div><dt>Enjoyment</dt><dd>7 / 10</dd></div>
+        <div><dt>Followed goals</dt><dd>8 / 10</dd></div>
+        <div class="wide"><dt>First meal</dt><dd>Vegetable soup and toast</dd></div>
+        <div class="wide"><dt>Experience notes</dt><dd>Felt settled by the end of the session. A short walk helped me make space to reflect.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <footer class="summary-footer motion-detail motion-delay-3"><p id="summary-preview-note">Development preview · These values are examples. Actions are not connected to routes or saved sessions.</p><div class="footer-actions"><button type="button" class="secondary-action" aria-describedby="summary-preview-note">Return to History</button><button type="button" class="primary-action" aria-describedby="summary-preview-note">Return to Dashboard</button></div></footer>
+</div>
