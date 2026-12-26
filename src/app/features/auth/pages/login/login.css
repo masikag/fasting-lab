@@ -81,7 +81,6 @@
   padding: 0 16px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  outline: none;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   color: var(--text);
   font: inherit;
@@ -102,6 +101,8 @@
 
 .auth-field input:focus-visible {
   border-color: var(--primary);
+  outline: 3px solid var(--primary-hover);
+  outline-offset: 2px;
   background: var(--surface);
   box-shadow: 0 0 0 4px var(--primary-light);
 }
@@ -162,8 +163,17 @@
 
 .auth-submit:focus-visible,
 .auth-switch a:focus-visible {
-  outline: 3px solid var(--primary);
+  outline: 3px solid var(--primary-hover);
   outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .auth-field input:focus-visible,
+  .auth-submit:focus-visible,
+  .auth-switch a:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 .auth-submit:disabled {
