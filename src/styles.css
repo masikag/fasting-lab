@@ -1,6 +1,9 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import './app/shared/motion.css';
 @import './app/shared/workspace-ui.css';
+@import './app/shared/session-timer.css';
+@import './app/features/fasting/pages/active-fast/active-fast-learning.css';
+@import './app/features/fasting/pages/active-fast/active-fast-edit.css';
 @import './app/features/fasting/pages/new-fast/new-fast-details.css';
 
 @font-face {

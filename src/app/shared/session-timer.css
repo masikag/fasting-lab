@@ -1,0 +1,13 @@
+/* Neutral animated time frame shared by Dashboard and Active Fast. The ring is not progress. */
+.session-dial { position: relative; display: grid; width: min(100%, 380px); aspect-ratio: 1; place-items: center; margin-inline: auto; border-radius: 50%; background: radial-gradient(circle at 38% 30%, color-mix(in srgb,var(--surface) 80%,transparent), color-mix(in srgb,var(--primary-light) 37%,transparent) 70%); box-shadow: inset 0 2px 20px color-mix(in srgb,var(--surface) 75%,transparent), 0 20px 55px color-mix(in srgb,var(--primary) 10%,transparent); animation: dial-arrive 800ms var(--motion-soft-ease) both; }
+.session-dial::before { position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(from 25deg, var(--primary-light), var(--primary) 25%, color-mix(in srgb,var(--primary) 45%,var(--surface)) 52%, var(--primary-light) 75%, var(--primary)); -webkit-mask: radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px)); mask: radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px)); content: ''; animation: dial-light 18s linear infinite; }
+.session-dial::after { position: absolute; inset: 16px; border: 1px solid color-mix(in srgb,var(--primary) 17%,transparent); border-radius: 50%; box-shadow: inset 0 1px 0 color-mix(in srgb,var(--surface) 75%,transparent); content: ''; pointer-events: none; }
+.session-dial__center { position: relative; z-index: 1; display: grid; gap: 6px; padding: 20px; text-align: center; }
+.session-dial__center p { margin: 0; color: var(--primary-hover); font-size: 13px; font-weight: 700; }
+.session-dial__center time { color: var(--text); font-size: clamp(2.4rem,4vw,4.4rem); font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: -.07em; line-height: 1.1; }
+.session-dial__center > span { color: var(--text-muted); font-size: 11px; }
+.session-dial--large { width: min(100%, 460px); }
+.session-dial--large .session-dial__center time { font-size: clamp(2.7rem,5vw,5.2rem); }
+@keyframes dial-light { to { transform: rotate(1turn); } }
+@keyframes dial-arrive { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .session-dial, .session-dial::before { animation: none; } }

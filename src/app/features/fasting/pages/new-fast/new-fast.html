@@ -69,7 +69,7 @@
             <article class="prep-template-card"><input class="visually-hidden" type="radio" name="prep-template" id="prep-template-quiet" /><label for="prep-template-quiet"><span class="template-card-head"><span class="template-icon" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span><span class="ui-pill">3 metrics</span></span><strong>Quiet reflection</strong><span class="template-description">Open notes and a few gentle questions.</span><span class="template-selection">Selected example</span></label><details class="template-preview"><summary>Preview template</summary><div class="metric-chips"><span class="ui-pill">Mood</span><span class="ui-pill">Notes</span><span class="ui-pill">Felt rested</span></div></details></article>
             <article class="prep-template-card"><input class="visually-hidden" type="radio" name="prep-template" id="prep-template-simple" /><label for="prep-template-simple"><span class="template-card-head"><span class="template-icon" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span><span class="ui-pill">2 metrics</span></span><strong>Simple journal</strong><span class="template-description">Only the essentials for a quick entry.</span><span class="template-selection">Selected example</span></label><details class="template-preview"><summary>Preview template</summary><div class="metric-chips"><span class="ui-pill">Recorded at</span><span class="ui-pill">Notes</span></div></details></article>
           </div>
-          <button type="button" class="ui-button ui-button-secondary create-template" aria-describedby="prep-static-note">Create new template <span aria-hidden="true">↗</span></button>
+          <a class="ui-button ui-button-secondary create-template" routerLink="/journal/builder">Create new template <span aria-hidden="true">↗</span></a>
         </div>
         <div class="step-footer"><label for="prep-step-3" class="ui-button ui-button-secondary">Back</label><label for="prep-step-5" class="ui-button ui-button-primary">Review <span aria-hidden="true">→</span></label></div>
       </section>
@@ -86,7 +86,7 @@
             <section class="review-card selected-template"><h3>Journal template</h3><div class="selected-template-line"><span class="template-icon" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span><div><strong>Daily check-in</strong><span>4 example metrics</span></div></div></section>
           </div>
         </div>
-        <div class="step-footer review-actions"><label for="prep-step-1" class="ui-button ui-button-secondary">Edit details</label><button type="button" class="ui-button ui-button-quiet" aria-describedby="prep-static-note">Cancel</button><button type="button" class="ui-button ui-button-primary" aria-describedby="prep-static-note">Start fasting</button></div>
+        <div class="step-footer review-actions"><label for="prep-step-1" class="ui-button ui-button-secondary">Edit details</label><a class="ui-button ui-button-quiet" routerLink="/dashboard">Cancel</a><button type="button" class="ui-button ui-button-primary" aria-describedby="prep-static-note">Start fasting</button></div>
       </section>
       <p id="prep-static-note" class="ui-preview-note preparation-note">Static development preview · Step selectors and template previews only change this display. No fast or journal template is created.</p>
     </div>

@@ -1,6 +1,8 @@
 import { Component, ElementRef, HostListener, ViewChild, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-navigation',
   templateUrl: './navigation.html',
   styleUrls: ['./navigation.css', './navigation-motion.css'],

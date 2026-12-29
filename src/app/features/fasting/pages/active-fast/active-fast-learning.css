@@ -1,0 +1,37 @@
+.active-fast-page .learning-section { margin: 44px 0; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px 25px; margin-bottom: 18px; }
+.section-heading h2 { margin: 5px 0 0; font-size: clamp(1.7rem,2.4vw,2.5rem); }
+.section-heading > p { max-width: 390px; margin: 0; color: var(--text-muted); font-size: 13px; }
+.active-fast-page .learning-note { max-width: 780px; margin: 0 0 25px; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+.active-fast-page .learning-topics { position: relative; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
+.active-fast-page .learning-topics::before { position: absolute; top: 24px; left: 10%; width: 80%; height: 2px; background: var(--primary-light); content: ''; }
+.active-fast-page .learning-topics::after { position: absolute; top: 24px; left: 10%; width: 80%; height: 2px; background: linear-gradient(90deg,var(--primary),var(--primary-light)); content: ''; transform-origin: left; animation: learning-line 1.4s var(--motion-ease) both; }
+.active-fast-page .topic-step { position: relative; z-index: 1; min-width: 0; animation: motion-settle var(--motion-enter) var(--motion-ease) both; }
+.active-fast-page .topic-step:nth-child(2) { animation-delay: 80ms; } .active-fast-page .topic-step:nth-child(3) { animation-delay: 160ms; } .active-fast-page .topic-step:nth-child(4) { animation-delay: 240ms; } .active-fast-page .topic-step:nth-child(5) { animation-delay: 320ms; }
+.active-fast-page .topic-step input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.active-fast-page .topic-step label { display: grid; min-height: 127px; align-content: start; justify-items: center; gap: 7px; padding: 0 8px 14px; border: 1px solid transparent; border-radius: 20px; color: var(--text); text-align: center; cursor: pointer; transition: background-color var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) ease; }
+.active-fast-page .topic-step label:hover { transform: translateY(-3px); }
+.active-fast-page .topic-marker { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--primary-hover); font-size: 12px; font-weight: 700; box-shadow: 0 7px 20px color-mix(in srgb,var(--primary) 12%,transparent); }
+.active-fast-page .topic-step strong { font-size: 13px; } .active-fast-page .topic-step small { color: var(--text-muted); font-size: 11px; }
+.active-fast-page .topic-step input:checked + label { background: color-mix(in srgb,var(--surface) 70%,transparent); box-shadow: 0 12px 32px color-mix(in srgb,var(--primary) 10%,transparent); }
+.active-fast-page .topic-step input:checked + label .topic-marker { border-color: var(--primary); background: var(--primary); color: var(--surface); }
+.active-fast-page .topic-step input:focus-visible + label { outline: 3px solid var(--primary); outline-offset: 3px; }
+.active-fast-page .topic-detail { display: none; max-width: 920px; margin: 17px auto 0; padding: clamp(24px,3vw,36px); animation: topic-open 460ms var(--motion-ease) both; }
+.active-fast-page .topic-detail h3 { margin: 14px 0 10px; font-size: clamp(1.5rem,2.1vw,2.1rem); }
+.active-fast-page .topic-detail p { max-width: 790px; margin-bottom: 18px; color: var(--text-muted); line-height: 1.7; }
+.active-fast-page .topic-detail a { color: var(--primary-hover); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.active-fast-page .topic-detail a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.active-fast-page .learning-section:has(#topic-meal:checked) [data-topic='meal'], .active-fast-page .learning-section:has(#topic-glycogen:checked) [data-topic='glycogen'], .active-fast-page .learning-section:has(#topic-fat:checked) [data-topic='fat'], .active-fast-page .learning-section:has(#topic-ketones:checked) [data-topic='ketones'], .active-fast-page .learning-section:has(#topic-autophagy:checked) [data-topic='autophagy'] { display: block; }
+@keyframes learning-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes learning-line-vertical { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes topic-open { from { opacity: 0; transform: translateY(17px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 700px) {
+  .active-fast-page .learning-topics { grid-template-columns: 1fr; gap: 4px; }
+  .active-fast-page .learning-topics::before, .active-fast-page .learning-topics::after { top: 20px; bottom: 20px; left: 23px; width: 2px; height: auto; }
+  .active-fast-page .learning-topics::after { transform-origin: top; animation-name: learning-line-vertical; }
+  .active-fast-page .topic-step label { min-height: 62px; grid-template-columns: 48px 1fr; align-items: center; align-content: center; justify-items: start; gap: 1px 13px; padding: 5px 8px 5px 0; text-align: left; }
+  .active-fast-page .topic-marker { grid-row: span 2; margin: 0; }
+  .active-fast-page .topic-step small { grid-column: 2; }
+  .active-fast-page .learning-section { margin: 32px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .active-fast-page .learning-topics::after, .active-fast-page .topic-step, .active-fast-page .topic-detail { animation: none; } .active-fast-page .topic-step label { transition: none; } .active-fast-page .topic-step label:hover { transform: none; } }

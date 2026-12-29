@@ -132,7 +132,7 @@
   text-align: right;
 }
 
-button:focus-visible {
+button:focus-visible, .action-button:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
 }
@@ -143,18 +143,16 @@ button:focus-visible {
 }
 
 @media (max-width: 950px) {
-  .active-grid { grid-template-columns: 1fr; }
-  .timer-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 10px 24px; }
-  .timer-panel .section-topline { grid-column: 1 / -1; }
-  .timer-circle { grid-row: span 2; }
-  .session-times { grid-template-columns: 1fr; margin: 0; }
+  .session-overview { grid-template-columns: minmax(0,1fr) minmax(220px,310px) minmax(0,1fr); gap: 12px; }
+  .session-time { padding-inline: 8px; }
 }
 
 @media (max-width: 680px) {
-  .support-grid { grid-template-columns: 1fr; }
-  .timer-panel { display: block; }
-  .timer-circle { margin: 28px auto; }
-  .session-times { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 22px; }
+  .session-overview { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .session-dial { grid-column: 1/-1; grid-row: 1; }
+  .session-actions { grid-row: 2; }
+  .session-start, .session-end { grid-row: 3; }
+  .session-time { text-align: left; }
 }
 
 @media (max-width: 520px) {
@@ -168,11 +166,8 @@ button:focus-visible {
   .inactive-hero h1 { font-size: 2.25rem; }
   .hero-mark { right: -40px; width: 150px; }
   .hero-note { max-width: 260px; }
-  .support-grid { gap: 14px; margin-top: 14px; }
   .support-card, .timer-panel, .entry-panel { padding: 22px 20px; border-radius: 23px; }
-  .summary-facts { gap: 10px; }
   .state-heading { padding-inline: 4px; }
-  .session-times { gap: 10px; }
   .session-actions .action-button { flex: 1 1 100%; }
   .entry-fields { grid-template-columns: 1fr; }
   .field-wide { grid-column: auto; }
@@ -188,5 +183,8 @@ button:focus-visible {
 }
 
 @media (max-width: 360px) {
-  .session-times { grid-template-columns: 1fr; }
+  .session-overview { grid-template-columns: 1fr; }
+  .session-dial { grid-column: 1; }
+  .session-start { grid-row: 3; }
+  .session-end { grid-column: 1; grid-row: 4; }
 }

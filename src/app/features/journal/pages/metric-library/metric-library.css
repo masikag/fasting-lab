@@ -12,6 +12,7 @@
 .metric-mark { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: var(--primary-light); color: var(--primary-hover); font-size: 15px; font-weight: 700; }
 .metric-identity { flex: 1; min-width: 0; }
 .metric-identity h3 { margin-bottom: 7px; font-size: 14px; }
+.metric-category { margin: -4px 0 8px; color: var(--text-muted); font-size: 11px; }
 .metric-tags { flex-wrap: wrap; gap: 5px; }
 .metric-actions { flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
 .delete-confirm { justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 8px 14px 13px; color: var(--danger); font-size: 12px; }

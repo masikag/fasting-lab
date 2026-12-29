@@ -1,0 +1,10 @@
+/* Static start-time editing preview, scoped to Active Fast. */
+.active-fast-page .start-value { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.active-fast-page .start-edit-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--primary-hover); font-size: 11px; font-weight: 700; cursor: pointer; }
+.active-fast-page .start-edit-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.active-fast-page #start-edit-toggle:focus-visible + .start-edit-toggle { outline: 3px solid var(--primary); outline-offset: 2px; }
+.active-fast-page .start-edit-panel { display: none; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; width: min(100%,440px); margin-top: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb,var(--surface) 78%,transparent); box-shadow: 0 12px 28px color-mix(in srgb,var(--primary) 8%,transparent); text-align: left; }
+.active-fast-page .overview-times:has(#start-edit-toggle:checked) .start-edit-panel { display: grid; }
+.active-fast-page .start-edit-actions { display: flex; grid-column: 1/-1; gap: 8px; }
+.active-fast-page .start-edit-panel > small { grid-column: 1/-1; color: var(--text-muted); font-size: 11px; line-height: 1.4; }
+@media (max-width: 480px) { .active-fast-page .start-edit-panel { grid-template-columns: 1fr; } .active-fast-page .start-edit-actions { flex-wrap: wrap; } }

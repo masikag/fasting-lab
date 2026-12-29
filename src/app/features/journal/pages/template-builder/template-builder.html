@@ -7,7 +7,7 @@
     <input class="visually-hidden" type="radio" name="builder-example" id="builder-example-edit" />
     <label for="builder-example-edit">Edit template</label>
   </div>
-  <header class="ui-header motion-title"><div><p class="ui-eyebrow">Journal design · development preview</p><h1><span class="builder-new-only">Template builder</span><span class="builder-edit-only">Edit template</span></h1><p class="ui-muted">Arrange fields into a journal that fits the way you record observations.</p></div><div class="header-actions"><button type="button" class="ui-button ui-button-secondary" aria-describedby="builder-static-note">Cancel</button><button type="button" class="ui-button ui-button-primary" aria-describedby="builder-static-note">Save template</button></div></header>
+  <header class="ui-header motion-title"><div><p class="ui-eyebrow">Journal design · development preview</p><h1><span class="builder-new-only">Template builder</span><span class="builder-edit-only">Edit template</span></h1><p class="ui-muted">Arrange fields into a journal that fits the way you record observations.</p></div><div class="header-actions"><a class="ui-button ui-button-secondary" routerLink="/library">Cancel</a><button type="button" class="ui-button ui-button-primary" aria-describedby="builder-static-note">Save template</button></div></header>
 
   <div class="mobile-tabs" role="group" aria-label="Builder sections">
     <input class="visually-hidden" type="radio" name="builder-panel" id="mobile-library" />
@@ -30,7 +30,7 @@
         <article class="available-card"><div><h3>Water intake</h3><span>Number · ml</span></div><button type="button" class="add-button" aria-label="Add Water intake (static example)" aria-describedby="builder-static-note">+</button></article>
         <div class="picker-empty" hidden>All example metrics have been added.</div>
       </div>
-      <button type="button" class="ui-button ui-button-secondary create-metric" aria-describedby="builder-static-note">Create custom metric</button>
+      <a class="ui-button ui-button-secondary create-metric" routerLink="/journal/metrics/new">Create custom metric</a>
     </section>
 
     <section id="builder-pane" class="builder-pane form-builder ui-glass motion-panel motion-delay-2" aria-labelledby="builder-form-title">
@@ -63,5 +63,5 @@
   </div>
   <!-- Static editor variant for the student to connect to the Create custom metric action. -->
   <section class="builder-editor motion-panel" hidden aria-label="Custom metric editor example"><app-custom-metric /></section>
-  <p id="builder-static-note" class="ui-preview-note builder-feedback">Static development preview · Search, metric actions, configuration and template actions are not connected.</p>
+  <p id="builder-static-note" class="ui-preview-note builder-feedback">Static development preview · Search, metric actions, configuration and Save template are not connected.</p>
 </div>

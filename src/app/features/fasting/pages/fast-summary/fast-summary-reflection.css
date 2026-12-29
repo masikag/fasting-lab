@@ -6,16 +6,16 @@
 .summary-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: 28px 4px 0; }
 .summary-footer p { max-width: 530px; margin: 0; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
 .footer-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.footer-actions button { min-height: 46px; padding: 10px 18px; border: 1px solid transparent; border-radius: 13px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background-color var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease); }
-.footer-actions button:hover { transform: translateY(-2px); }
-.footer-actions button:focus-visible, .text-action:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.footer-actions a { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 10px 18px; border: 1px solid transparent; border-radius: 13px; font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease); }
+.footer-actions a:hover { transform: translateY(-2px); }
+.footer-actions a:focus-visible, .text-action:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .footer-actions .primary-action { background: var(--primary); color: var(--surface); }
 .footer-actions .primary-action:hover { background: var(--primary-hover); }
 .footer-actions .secondary-action { border-color: var(--border); background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--primary-hover); }
 @media (max-width: 1020px) { .summary-grid { grid-template-columns: 1fr; } }
-@media (max-width: 700px) { .summary-page { padding: 4px 0 34px; } .summary-header { display: block; } .summary-duration { margin-top: 18px; padding: 8px 0 8px 17px; } .overview-facts { grid-template-columns: 1fr; gap: 10px; } .overview-panel, .journal-panel, .reflection-panel { padding: 23px 18px; border-radius: 23px; } .summary-grid { gap: 14px; } .summary-footer { align-items: stretch; } .footer-actions { width: 100%; } .footer-actions button { flex: 1; } }
+@media (max-width: 700px) { .summary-page { padding: 4px 0 34px; } .summary-header { display: block; } .summary-duration { margin-top: 18px; padding: 8px 0 8px 17px; } .overview-facts { grid-template-columns: 1fr; gap: 10px; } .overview-panel, .journal-panel, .reflection-panel { padding: 23px 18px; border-radius: 23px; } .summary-grid { gap: 14px; } .summary-footer { align-items: stretch; } .footer-actions { width: 100%; } .footer-actions a { flex: 1; } }
 @media (max-width: 440px) { .section-heading { flex-wrap: wrap; } .reflection-facts { gap: 9px; } .reflection-facts div { padding: 13px; } .footer-actions { flex-direction: column; } }
-@media (prefers-reduced-motion: reduce) { .footer-actions button { transition: none; } .footer-actions button:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .footer-actions a { transition: none; } .footer-actions a:hover { transform: none; } }
 .preparation-panel { margin-bottom: 22px; padding: clamp(24px, 3vw, 38px); border-radius: 30px; }
 .preparation-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 0; }
 .preparation-facts > div { min-width: 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 17px; background: color-mix(in srgb,var(--surface) 55%,transparent); }

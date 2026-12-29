@@ -24,26 +24,8 @@
             <div><strong>26</strong><span>minutes</span></div>
           </div>
           <p class="hero-note">A quiet moment to reflect before your next session.</p>
-          <button class="action-button primary-action" type="button" aria-describedby="preview-disclaimer">Start fasting <span aria-hidden="true">↗</span></button>
+          <a class="action-button primary-action" routerLink="/fast/new">Start fasting <span aria-hidden="true">↗</span></a>
         </section>
-
-        <div class="support-grid">
-          <section class="support-card glass-panel motion-scroll" aria-labelledby="last-fast-title">
-            <div class="card-heading"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9m10-18c0 5-5 6-5 9s5 4 5 9" /></svg></span><span class="eyebrow">Recorded session</span></div>
-            <h2 id="last-fast-title">Last fast summary</h2>
-            <div class="summary-facts"><div><span>Date</span><strong><time datetime="2026-12-20">20 Dec 2026</time></strong></div><div><span>Recorded duration</span><strong>16 h 30 min</strong></div></div>
-            <button type="button" class="text-action" aria-describedby="preview-disclaimer">View summary <span aria-hidden="true">↗</span></button>
-          </section>
-
-          <section class="support-card glass-panel motion-scroll" aria-labelledby="entries-title">
-            <div class="card-heading"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10M7 8h10M7 12h7M5 3h14v18H5z" /></svg></span><span class="eyebrow">From your journal</span></div>
-            <h2 id="entries-title">Recent journal entries</h2>
-            <ul class="recent-entries">
-              <li><time datetime="2026-12-20T13:15">20 Dec · 13:15</time><p>Noted a calm afternoon and a short walk.</p></li>
-              <li><time datetime="2026-12-19T18:40">19 Dec · 18:40</time><p>Wrote down how the evening felt.</p></li>
-            </ul>
-          </section>
-        </div>
       </div>
       <div class="dashboard-state inactive-state dashboard-new-example" aria-labelledby="new-title">
         <section class="inactive-hero empty-hero glass-panel motion-panel" aria-labelledby="new-title">
@@ -51,7 +33,7 @@
           <p class="eyebrow">Your journal begins here</p>
           <h1 id="new-title" class="motion-title motion-delay-1">No fasting history yet</h1>
           <p class="empty-copy">When you record a fast, its summary and journal entries will appear here. You can begin whenever you are ready.</p>
-          <button class="action-button primary-action" type="button" aria-describedby="preview-disclaimer">Start fasting <span aria-hidden="true">↗</span></button>
+          <a class="action-button primary-action" routerLink="/fast/new">Start fasting <span aria-hidden="true">↗</span></a>
         </section>
       </div>
       <div class="dashboard-state active-state dashboard-active-example" aria-labelledby="active-title">
@@ -59,14 +41,14 @@
         <div class="active-grid">
           <section class="timer-panel glass-panel motion-panel motion-delay-1" aria-labelledby="timer-title">
             <div class="section-topline"><span class="eyebrow">Current session</span><span class="status-pill"><span aria-hidden="true"></span> Active</span></div>
-            <div class="timer-circle" role="group" aria-labelledby="timer-title timer-value">
-              <div class="timer-center"><p id="timer-title">Elapsed time</p><time id="timer-value" datetime="PT16H42M8S">16:42:08</time><span>hours <span aria-hidden="true">·</span> minutes <span aria-hidden="true">·</span> seconds</span></div>
+            <div class="session-overview">
+              <dl class="session-time session-start"><dt>Started</dt><dd><time datetime="2026-12-24T05:30">24 Dec 2026 <span>05:30</span></time></dd></dl>
+              <div class="session-dial" role="group" aria-labelledby="timer-title timer-value">
+                <div class="session-dial__center"><p id="timer-title">Elapsed time</p><time id="timer-value" datetime="PT16H42M8S">16:42:08</time><span>hours <span aria-hidden="true">·</span> minutes <span aria-hidden="true">·</span> seconds</span></div>
+              </div>
+              <dl class="session-time session-end"><dt>Planned end <small>(example · optional)</small></dt><dd><time datetime="2026-12-24T23:30">24 Dec 2026 <span>23:30</span></time></dd></dl>
+              <div class="session-actions"><a class="action-button primary-action" routerLink="/fast/end">End Fast</a><a class="action-button secondary-action" routerLink="/fast/active">View active fast <span aria-hidden="true">↗</span></a></div>
             </div>
-            <dl class="session-times">
-              <div><dt>Started</dt><dd><time datetime="2026-12-24T05:30">24 Dec 2026 · 05:30</time></dd></div>
-              <div><dt>Planned end <small>(example)</small></dt><dd><time datetime="2026-12-24T23:30">24 Dec 2026 · 23:30</time></dd></div>
-            </dl>
-            <div class="session-actions"><button class="action-button primary-action" type="button" aria-describedby="preview-disclaimer">End Fast</button><button class="action-button secondary-action" type="button" aria-describedby="preview-disclaimer">View active fast <span aria-hidden="true">↗</span></button></div>
           </section>
 
           <section class="entry-panel glass-panel motion-panel motion-delay-2" aria-labelledby="entry-title">

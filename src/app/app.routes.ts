@@ -15,7 +15,6 @@ import { Dashboard } from './features/dashboard/dashboard';
 import { NewFast } from './features/fasting/pages/new-fast/new-fast';
 import { ActiveFast } from './features/fasting/pages/active-fast/active-fast';
 import { EntryForm } from './features/fasting/pages/entry-form/entry-form';
-import { EntriesOverview } from './features/fasting/pages/entries-overview/entries-overview';
 import { EndFast } from './features/fasting/pages/end-fast/end-fast';
 import { FastSummary } from './features/fasting/pages/fast-summary/fast-summary';
 
@@ -55,7 +54,6 @@ export const routes: Routes = [
       // Fasting
       { path: 'fast/new', component: NewFast },
       { path: 'fast/active', component: ActiveFast },
-      { path: 'fast/entries-overview', component: EntriesOverview },
       { path: 'fast/entry/new', component: EntryForm, data: { mode: 'new' } },
       { path: 'fast/entry/edit/:id', component: EntryForm, data: { mode: 'edit' } },
       { path: 'fast/end', component: EndFast },

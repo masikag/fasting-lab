@@ -13,7 +13,7 @@
 .workspace-ui .ui-header h1 { margin-bottom: 8px; }
 .workspace-ui .ui-header p:last-child { margin-bottom: 0; }
 .workspace-ui .ui-glass { min-width: 0; border: 1px solid color-mix(in srgb, var(--surface) 80%, var(--border)); border-radius: 27px; background: color-mix(in srgb, var(--surface) 73%, transparent); box-shadow: 0 18px 48px color-mix(in srgb, var(--primary) 9%, transparent), inset 0 1px 0 var(--surface); backdrop-filter: blur(18px) saturate(120%); -webkit-backdrop-filter: blur(18px) saturate(120%); }
-.workspace-ui .ui-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border: 1px solid transparent; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer; transition: transform var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
+.workspace-ui .ui-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border: 1px solid transparent; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: transform var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease; }
 .workspace-ui .ui-button:hover:not(:disabled) { transform: translateY(-2px); }
 .workspace-ui .ui-button:disabled { opacity: .48; cursor: not-allowed; }
 .workspace-ui .ui-button-primary { background: var(--primary); color: var(--surface); box-shadow: 0 10px 22px color-mix(in srgb, var(--primary) 19%, transparent); }
@@ -31,7 +31,7 @@
 .workspace-ui .ui-input, .workspace-ui .ui-select, .workspace-ui .ui-textarea { width: 100%; min-width: 0; min-height: 44px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in srgb, var(--surface) 82%, transparent); color: var(--text); font: inherit; font-size: 13px; }
 .workspace-ui .ui-textarea { min-height: 92px; resize: vertical; }
 .workspace-ui :is(.ui-input,.ui-select,.ui-textarea)::placeholder { color: var(--text-muted); opacity: .8; }
-.workspace-ui :is(.ui-input,.ui-select,.ui-textarea):focus-visible, .workspace-ui :is(button,input,select,textarea):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
+.workspace-ui :is(.ui-input,.ui-select,.ui-textarea):focus-visible, .workspace-ui :is(button,input,select,textarea,a.ui-button):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
 .workspace-ui input[type='range'], .workspace-ui input[type='checkbox'] { accent-color: var(--primary); }
 .workspace-ui .ui-field-error { color: var(--danger) !important; }
 .workspace-ui .ui-field:has(.ui-field-error:not([hidden])) :is(.ui-input,.ui-select,.ui-textarea) { border-color: var(--danger); }
@@ -44,6 +44,7 @@
 @media (max-width: 600px) { .workspace-ui { padding: 4px 0 34px; } .workspace-ui .ui-header { align-items: start; } .workspace-ui .ui-glass { border-radius: 22px; } }
 @media (prefers-reduced-motion: reduce) { .workspace-ui .ui-button { transition: none; } .workspace-ui .ui-button:hover:not(:disabled) { transform: none; } }
 .metric-tab .metric-library-page,
+.templates-section .template-overview-page,
 .embedded-editor .metric-editor-page,
 .builder-editor .metric-editor-page { max-width: none; padding: 0; }
 .metric-tab .metric-library-page > .ui-header,

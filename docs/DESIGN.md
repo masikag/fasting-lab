@@ -77,7 +77,6 @@ Suggested route map — adapt names to the existing repository:
 | Fast preparation      | `/fast/new`                                     | Start fasting on inactive Dashboard              |
 | Template Builder      | `/library/templates/new` (or an existing route) | Preparation or My Library                        |
 | Active Fast           | `/fast/active`                                  | View session details from active Dashboard       |
-| Entries Overview      | `/fast/:fastId/entries`                         | See all entries from Active Fast or Fast Summary |
 | End Fast / reflection | `/fast/:fastId/end`                             | End Fast action after session is ended           |
 | Fast Summary          | `/fast/:fastId/summary`                         | Completed reflection or History item             |
 | My Library            | `/library`                                      | Expandable navigation menu                       |
@@ -160,7 +159,7 @@ Dashboard is the authenticated home and changes according to whether a session i
 - Quiet initial composition with a centered primary area.
 - Main value: **Since my last fast** and time elapsed (days/hours/minutes where applicable). When there is no history, use a neutral empty state; do not fabricate elapsed time.
 - Primary **Start fasting** button leads to preparation rather than silently starting a session.
-- Suggested supporting content, subject to approval: small **Last fast summary** card (duration, date, View summary) and a compact **Recent journal entries** list. Omit these when no real data is available or show a simple empty state.
+- Keep this state spacious and centered without historical summary or recent-entry cards. The separate new-user example remains available.
 - Avoid adding streaks, scores, competitive rankings, or pressure to start another session.
 
 ### 5.2 Active
@@ -171,7 +170,7 @@ Reference: [Fasting Tracker App](https://dribbble.com/shots/25134592-Fasting-Tra
 - Display elapsed duration prominently inside or near the circle. Show actual start date/time. If an end time is included, clearly distinguish a user-entered planned end from the actual end recorded after the session stops.
 - Use a subtle ring as a visual frame or non-goal time indicator; do not display fabricated percentages or a completion score. If a duration goal is later included, its interpretation and presentation must be explicitly reviewed.
 - Clear **End Fast** action, distinguishable from the planned end-time label and always available. Separate **View active fast** or **Session details** action goes to the detail screen.
-- Desktop proposal: timer pane on left, embedded **Entry Form** on right. Display current form without an extra open button if it fits comfortably. Tablet/mobile: stack timer, session actions and form; optional collapsible form only if usability justifies it.
+- Use one full-width session panel above the full-width entry form. On desktop place start, ring and optional planned end across the panel; stack them on mobile and keep End Fast near the timer.
 - Reuse the same form component/style across all screens. Provide neutral empty/loading states if no template or entries exist.
 - Do not render physiological milestones on this timer. No business logic or real time calculation as part of visual-only implementation.
 
@@ -179,26 +178,16 @@ Reference: [Fasting Tracker App](https://dribbble.com/shots/25134592-Fasting-Tra
 
 Purpose: richer view of the current session, distinct from the concise Dashboard.
 
-- Top section: quiet hourglass animation, session start and elapsed time; reuse the timer visual language. A user-entered planned end, if implemented, is optional context rather than a motivational countdown.
-- Educational section: informational cards for metabolic processes such as autophagy; present them as general education, not as confirmation of the user's current biological state. The student's later researched content will define exact wording. Use neutral placeholders for now.
-- Journal observations: compact, readable table showing recorded values for selected metrics.
-- Proposed table: each row is a date/day or entry; each column is a selected metric, with a date/time column first. The exact grouping depends on whether multiple entries may exist per day (not settled). Distinguish missing data from zero; do not invent or combine observations without a defined rule.
+- Top section: a larger neutral animated timer, start time, optional planned end and End Fast/return actions.
+- Educational section: a reader-selected timeline about post-meal metabolism, glycogen, fatty acids, ketones and autophagy. Explain evidence and uncertainty with sources. Do not assign a topic from elapsed time.
+- Journal observations: a full-width table with one saved entry per row, date and time first, template metrics next and static Edit/Delete actions last. Multiple entries may share a date. Distinguish missing data from zero.
 - Keep labels, units and dates clear; allow horizontal scrolling within the table or use an accessible compact presentation for narrow screens. Do not put unrelated columns in the table.
-- **See all entries** action opens Entries Overview. Include an obvious return to Dashboard and maintain access to End Fast without making it harder to stop a session.
+- Show the full journal entries table here, with date, time, template metrics and static Edit/Delete actions. Include an obvious return to Dashboard and maintain access to End Fast.
 
-## 7. Entries Overview and Entry Details
+## 7. Journal entries and Entry Details
 
-References:
-
-- [Animated Bento grid landing features list page](https://dribbble.com/shots/27188793-Animated-bento-grid-landing-features-list-page)
-- [Car Auction Marketplace](https://dribbble.com/shots/27114481-Car-Auction-Marketplace)
-
-Intended influence: polished card layouts, smooth expansion and interaction transitions, not the source products' content or exact designs.
-
-- Display saved journal entries related to the selected session in a grid of glass cards. Desktop: multiple columns; mobile: one column.
-- Each card has a date/time or day, a short preview of recorded metrics and a clear way to open the full entry.
-- Use the approved chronological order (suggestion: newest first) and stable layout. Avoid empty decorative cards.
-- Clicking/keyboard activation opens the selected entry for inspection. Use a subtle expansion, detail panel or dedicated route, depending on approved architecture; retain a clear return path and focus management.
+- The separate Entries Overview was removed in Phase 11. The Active Fast journal table displays the session's saved entries, including multiple entries on one date.
+- The student will choose how a saved row opens its full entry for inspection and editing; keep a clear return path and focus management.
 - Entry Details displays all original metrics and values using the same Entry Form layout. Provide read-only and edit visual states; proposed actions **Edit**, **Save changes**, **Cancel**.
 - Show a neutral empty state when no entries exist. Editing, saving and restoring are student-side logic.
 
@@ -227,7 +216,7 @@ A reusable review view for a completed session, accessible immediately after ref
 - Journal observations: reuse the table style from Active Fast; show date/metric values and units with readable grouping.
 - If providing a visual trend later, it must represent actual compatible numeric data, not a decorative or invented chart.
 - Reflection section: Mood, Enjoyment, Followed goals, recorded first meal, Notes. Handle unanswered items gracefully.
-- Link to **See all entries** for this session and return to History or Dashboard.
+- Keep the completed-session journal data and return actions to History or Dashboard.
 - Subtle glass sections, clean reading order and no congratulatory pressure, rankings or reward for session length. Editing previous reflections is unspecified.
 
 ## 10. Entry Form — reusable presentation
@@ -301,3 +290,16 @@ For each phase, completion means:
 - affected files and required Angular integration points are listed, and checks actually performed are reported.
 
 Open decisions to revisit: actual existing styles and asset structure; exact authentication fields/registration behavior; animation path and timing; Home navigation item; final route names; journal entry frequency and table grouping; Template Builder data types/drag-and-drop; remaining screens. The written brief and phase-specific instructions are authoritative when a reference cannot be viewed.
+
+## Phase 11: final static UI revision
+
+This revision supersedes earlier proposals for Dashboard secondary cards, a two-column active Dashboard, a separate Entries Overview, and History search. It is the current visual direction; Angular functionality remains the student's responsibility.
+
+- **Inactive Dashboard:** center the existing Since my last fast elapsed-time hero and Start fasting button. Show no historical summary cards. Preserve the New User example.
+- **Active Dashboard:** use a full-width current-session panel with start time on the left, a neutral continuously animated circular ring in the center, optional planned end on the right, and End Fast/View Active Fast below. Place the existing entry-form presentation underneath at full width. A ring is a time frame, not completion progress.
+- **Active Fast:** present a larger elapsed-time overview and clear End Fast/return actions. Its educational timeline is a reader-controlled set of general topics, arranged horizontally on desktop and vertically on mobile. The connected line and markers reveal in sequence, and the selected explanation expands below. Never map elapsed time to a physiological topic. Human responses vary, and autophagy timing cannot be inferred. Its journal table has one row per entry, supports multiple same-day entries, uses missing-value markers, and scrolls inside its glass container on narrow screens. Edit/Delete remain static.
+- **History:** replace search with a native collapsed date-range disclosure (From/To, Apply/Clear) and a compact sort select. Use a denser auto-fitting card grid without rankings or streaks.
+- **Library:** the parent CSS tabs show the existing Templates Overview and Metric Library components. The template grid/Create template action belongs to Templates Overview. System metrics show no Edit/Delete; custom metrics do. Categories, types and optional units remain visible.
+- **Completed Fast Summary:** preserve all journal and Looking Back/Reflection content. The separate Entries Overview route and See all entries action are removed.
+
+Educational copy on Active Fast is based on peer-reviewed reviews: [Metabolic Flexibility](https://pmc.ncbi.nlm.nih.gov/articles/PMC6093334/), [Fasting: How to Guide](https://pmc.ncbi.nlm.nih.gov/articles/PMC8151159/), [Intermittent fasting: from calories to time restriction](https://pmc.ncbi.nlm.nih.gov/articles/PMC8190218/), and [Increasing autophagy with fasting and diet: separating fact from fiction](https://portlandpress.com/biochemsoctrans/article/54/10/1497/238169/Increasing-autophagy-with-fasting-and-diet). The copy describes mechanisms and uncertainty without assigning times or making personalized claims.
