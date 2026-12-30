@@ -6,13 +6,13 @@
 .overview-heading { display: grid; justify-items: center; gap: 7px; }
 .overview-heading h2 { margin: 0; font-size: clamp(2rem,3.2vw,3.5rem); line-height: 1.08; }
 .overview-elapsed { color: var(--text); font-size: clamp(3.2rem,6vw,5.8rem); font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: -.075em; line-height: 1; animation: overview-value-arrive 750ms var(--motion-soft-ease) both; }
-.fast-overview .session-dial--large { width: min(100%, 300px); }
+.fast-overview .session-dial--large { width: min(100%, 350px); }
 .fast-overview .session-dial__center time { font-size: clamp(2.2rem,3.2vw,3.2rem); }
 .overview-times { display: flex; justify-content: space-between; width: min(100%, 800px); gap: 24px; margin: 0; text-align: left; }
 .overview-times div { flex: 1; padding-left: 18px; border-left: 2px solid var(--primary-light); }
 .overview-times div:last-child { text-align: right; padding: 0 18px 0 0; border-right: 2px solid var(--primary-light); border-left: 0; }
 .overview-times dt { margin-bottom: 5px; color: var(--text-muted); font-size: 12px; }
-.overview-times dd { margin: 0; font-size: clamp(1.05rem,1.8vw,1.45rem); font-weight: 650; }
+.overview-times dd { margin: 0; font-size: clamp(.95rem,1.35vw,1.2rem); font-weight: 650; }
 .overview-times small { font-size: 11px; }
 .overview-actions { display: flex; justify-content: center; flex-wrap: wrap; width: min(100%, 800px); gap: 10px; padding-top: 17px; border-top: 1px solid var(--border); }
 .overview-actions .ui-button { min-width: 160px; }
@@ -34,5 +34,5 @@
 .journal-empty { margin-top: 20px; }
 @keyframes overview-value-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 700px) { .fast-overview, .journal-section { padding: 22px 18px; } }
-@media (max-width: 480px) { .overview-times { flex-direction: column; gap: 14px; } .overview-times div:last-child { padding: 0 0 0 18px; border-right: 0; border-left: 2px solid var(--primary-light); text-align: left; } .overview-actions .ui-button { width: 100%; } .fast-overview .session-dial--large { width: min(100%,260px); } .fast-overview .session-dial__center time { font-size: clamp(2.2rem,9vw,3rem); } }
+@media (max-width: 480px) { .overview-times { flex-direction: column; gap: 14px; } .overview-times div:last-child { padding: 0 0 0 18px; border-right: 0; border-left: 2px solid var(--primary-light); text-align: left; } .overview-actions .ui-button { width: 100%; } .fast-overview .session-dial--large { width: min(100%,290px); } .fast-overview .session-dial__center time { font-size: clamp(2.2rem,9vw,3rem); } }
 @media (prefers-reduced-motion: reduce) { .overview-elapsed { animation: none; } }

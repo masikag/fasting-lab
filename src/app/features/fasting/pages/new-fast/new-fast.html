@@ -9,24 +9,25 @@
     <aside class="step-rail ui-glass motion-panel motion-delay-1" aria-labelledby="preparation-steps-title">
       <p class="rail-title" id="preparation-steps-title">Your preparation</p>
       <div class="step-rail-list" role="group" aria-label="Inspect static preparation steps">
-        <div class="step-choice"><input class="visually-hidden" type="radio" name="preparation-step" id="prep-step-1" checked /><label for="prep-step-1"><span class="step-marker" aria-hidden="true"><span class="step-number">1</span><span class="step-check">✓</span></span><span class="step-copy"><strong>Goal</strong><small class="step-current">Current step</small><small class="step-complete">Reviewed</small><small class="step-upcoming">To review</small></span></label></div>
+        <div class="step-choice"><input class="visually-hidden" type="radio" name="preparation-step" id="prep-step-1" checked /><label for="prep-step-1"><span class="step-marker" aria-hidden="true"><span class="step-number">1</span><span class="step-check">✓</span></span><span class="step-copy"><strong>Intention</strong><small class="step-current">Current step</small><small class="step-complete">Reviewed</small><small class="step-upcoming">To review</small></span></label></div>
         <div class="step-choice"><input class="visually-hidden" type="radio" name="preparation-step" id="prep-step-2" /><label for="prep-step-2"><span class="step-marker" aria-hidden="true"><span class="step-number">2</span><span class="step-check">✓</span></span><span class="step-copy"><strong>Last meal</strong><small class="step-current">Current step</small><small class="step-complete">Reviewed</small><small class="step-upcoming">To review</small></span></label></div>
         <div class="step-choice"><input class="visually-hidden" type="radio" name="preparation-step" id="prep-step-3" /><label for="prep-step-3"><span class="step-marker" aria-hidden="true"><span class="step-number">3</span><span class="step-check">✓</span></span><span class="step-copy"><strong>Preparation</strong><small class="step-current">Current step</small><small class="step-complete">Reviewed</small><small class="step-upcoming">To review</small></span></label></div>
         <div class="step-choice"><input class="visually-hidden" type="radio" name="preparation-step" id="prep-step-4" /><label for="prep-step-4"><span class="step-marker" aria-hidden="true"><span class="step-number">4</span><span class="step-check">✓</span></span><span class="step-copy"><strong>Journal template</strong><small class="step-current">Current step</small><small class="step-complete">Reviewed</small><small class="step-upcoming">To review</small></span></label></div>
         <div class="step-choice"><input class="visually-hidden" type="radio" name="preparation-step" id="prep-step-5" /><label for="prep-step-5"><span class="step-marker" aria-hidden="true"><span class="step-number">5</span><span class="step-check">✓</span></span><span class="step-copy"><strong>Review</strong><small class="step-current">Current step</small><small class="step-complete">Reviewed</small><small class="step-upcoming">To review</small></span></label></div>
       </div>
       <p class="rail-note">Select a step to inspect its visual example.</p>
+      <label class="completion-preview"><input id="prep-completed-preview" type="checkbox" /><span>Preview completed steps</span></label>
     </aside>
 
     <div class="panel-stack">
-      <section class="step-panel ui-glass motion-panel motion-delay-2" data-step="1" aria-labelledby="goal-title">
-        <div class="step-topline"><span>01 / 05 · Goal</span><span class="step-progress" aria-hidden="true"><span style="width: 20%"></span></span></div>
+      <section class="step-panel ui-glass motion-panel motion-delay-2" data-step="1" aria-labelledby="intention-title">
+        <div class="step-topline"><span>01 / 05 · Intention</span><span class="step-progress" aria-hidden="true"><span style="width: 20%"></span></span></div>
         <div class="step-body">
-          <p class="ui-eyebrow">A quiet starting point</p><h2 id="goal-title">What brings you here?</h2>
-          <p class="ui-muted step-intro">Name your reason in your own words. This is a private journal prompt, not a target to reach.</p>
+          <p class="ui-eyebrow">A quiet starting point</p><h2 id="intention-title">What brings you here?</h2>
+          <p class="ui-muted step-intro">Record your motivation and any goals in your own words. These are personal notes, not targets imposed by the app.</p>
           <div class="prep-fields">
-            <div class="ui-field"><label for="prep-goal">Goal or reason</label><input id="prep-goal" class="ui-input" type="text" value="Make space for reflection" /><small>Example text only; not saved.</small></div>
-            <div class="ui-field"><label for="prep-goal-notes">Personal notes <span class="optional">Optional</span></label><textarea id="prep-goal-notes" class="ui-textarea" rows="5">I would like to notice how this session fits into my day, without setting a performance goal.</textarea></div>
+            <div class="ui-field"><label for="prep-motivation">Motivation</label><textarea id="prep-motivation" class="ui-textarea" rows="4">Make space for reflection.</textarea><small>Example text only; not saved.</small></div>
+            <div class="ui-field"><label for="prep-goals">Goals</label><textarea id="prep-goals" class="ui-textarea" rows="4">Notice how this session fits into my day, without setting a performance target.</textarea></div>
           </div>
         </div>
         <div class="step-footer"><span>Step 1 of 5</span><label for="prep-step-2" class="ui-button ui-button-primary">Next <span aria-hidden="true">→</span></label></div>
@@ -51,9 +52,8 @@
           <p class="ui-eyebrow">Context, not a score</p><h2 id="context-title">What would you like to note?</h2>
           <p class="ui-muted step-intro">Keep any observations that may help you understand this session later. These notes are optional.</p>
           <div class="prep-fields context-fields">
-            <div class="ui-field"><label for="prep-diet">Previous dietary context</label><textarea id="prep-diet" class="ui-textarea" rows="4">Usual meals throughout the day.</textarea></div>
-            <div class="ui-field"><label for="prep-activity">Physical activity notes</label><textarea id="prep-activity" class="ui-textarea" rows="4">A gentle walk in the afternoon.</textarea></div>
-            <div class="ui-field full-span"><label for="prep-observations">Additional observations</label><textarea id="prep-observations" class="ui-textarea" rows="3">A calm day with time to rest.</textarea></div>
+            <div class="ui-field"><label for="prep-diet">Dietary context</label><textarea id="prep-diet" class="ui-textarea" rows="5">Usual meals throughout the day.</textarea></div>
+            <div class="ui-field"><label for="prep-other">Other</label><textarea id="prep-other" class="ui-textarea" rows="5">A gentle walk and a calm day with time to rest.</textarea><small>For illness, physical activity or any other context you want to record.</small></div>
           </div>
         </div>
         <div class="step-footer"><label for="prep-step-2" class="ui-button ui-button-secondary">Back</label><label for="prep-step-4" class="ui-button ui-button-primary">Next <span aria-hidden="true">→</span></label></div>
@@ -80,15 +80,15 @@
           <p class="ui-eyebrow">Before you begin</p><h2 id="review-title">A moment to review.</h2>
           <p class="ui-muted step-intro">This is a fixed illustration. It does not reflect changes to the example fields or template choice.</p>
           <div class="review-grid">
-            <section class="review-card"><h3>Intention</h3><dl><div><dt>Reason</dt><dd>Make space for reflection</dd></div><div><dt>Personal notes</dt><dd>Notice how this session fits into the day.</dd></div></dl></section>
+            <section class="review-card"><h3>Intention</h3><dl><div><dt>Motivation</dt><dd>Make space for reflection.</dd></div><div><dt>Goals</dt><dd>Notice how this session fits into my day, without setting a performance target.</dd></div></dl></section>
             <section class="review-card"><h3>Last meal</h3><dl><div><dt>Date and time</dt><dd><time datetime="2026-12-24T18:30">24 Dec 2026 · 18:30</time></dd></div><div><dt>Meal</dt><dd>An evening meal at home.</dd></div></dl></section>
-            <section class="review-card"><h3>Preparation notes</h3><dl><div><dt>Dietary context</dt><dd>Usual meals throughout the day.</dd></div><div><dt>Physical activity</dt><dd>A gentle afternoon walk.</dd></div><div><dt>Additional observations</dt><dd>A calm day with time to rest.</dd></div></dl></section>
+            <section class="review-card"><h3>Preparation notes</h3><dl><div><dt>Dietary context</dt><dd>Usual meals throughout the day.</dd></div><div><dt>Other</dt><dd>A gentle walk and a calm day with time to rest.</dd></div></dl></section>
             <section class="review-card selected-template"><h3>Journal template</h3><div class="selected-template-line"><span class="template-icon" aria-hidden="true"><img src="/images/logo.svg" alt="" /></span><div><strong>Daily check-in</strong><span>4 example metrics</span></div></div></section>
           </div>
         </div>
-        <div class="step-footer review-actions"><label for="prep-step-1" class="ui-button ui-button-secondary">Edit details</label><a class="ui-button ui-button-quiet" routerLink="/dashboard">Cancel</a><button type="button" class="ui-button ui-button-primary" aria-describedby="prep-static-note">Start fasting</button></div>
+        <div class="step-footer review-actions"><label for="prep-step-4" class="ui-button ui-button-secondary">Back</label><a class="ui-button ui-button-quiet" routerLink="/dashboard">Cancel</a><button type="button" class="ui-button ui-button-primary" aria-describedby="prep-static-note">Start fasting</button></div>
       </section>
-      <p id="prep-static-note" class="ui-preview-note preparation-note">Static development preview · Step selectors and template previews only change this display. No fast or journal template is created.</p>
+      <p id="prep-static-note" class="ui-preview-note preparation-note">Static development preview · Step selectors and completed-state preview change only this display. Field values and review do not synchronize; no fast or journal template is created.</p>
     </div>
   </div>
 </div>

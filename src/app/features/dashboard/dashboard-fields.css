@@ -143,7 +143,7 @@ button:focus-visible, .action-button:focus-visible {
 }
 
 @media (max-width: 950px) {
-  .session-overview { grid-template-columns: minmax(0,1fr) minmax(220px,310px) minmax(0,1fr); gap: 12px; }
+  .session-overview { grid-template-columns: minmax(0,1fr) minmax(220px,330px) minmax(0,1fr); gap: 12px; }
   .session-time { padding-inline: 8px; }
 }
 

@@ -1,4 +1,11 @@
 /* Scoped presentation details for the static Fast Preparation screen. */
+.preparation-page:has(#prep-completed-preview:checked) .step-choice:nth-child(-n+4):not(:has(input:checked)) label { background: color-mix(in srgb,var(--primary-light) 27%,transparent); color: var(--primary-hover); }
+.preparation-page:has(#prep-completed-preview:checked) .step-choice:nth-child(-n+4):not(:has(input:checked)) .step-marker { border-color: var(--primary-light); background: var(--primary-light); }
+.preparation-page:has(#prep-completed-preview:checked) .step-choice:nth-child(-n+4):not(:has(input:checked)) :is(.step-number,.step-upcoming) { display: none; }
+.preparation-page:has(#prep-completed-preview:checked) .step-choice:nth-child(-n+4):not(:has(input:checked)) :is(.step-check,.step-complete) { display: block; }
+.preparation-page .completion-preview { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--text-muted); font-size: 11px; cursor: pointer; }
+.preparation-page .completion-preview input { accent-color: var(--primary); }
+.preparation-page .completion-preview input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .preparation-page .prep-template-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
 .preparation-page .prep-template-card { min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: color-mix(in srgb,var(--surface) 70%,transparent); transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease); }
 .preparation-page .prep-template-card:hover { transform: translateY(-2px); border-color: var(--primary); }
