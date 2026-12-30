@@ -156,17 +156,17 @@ button:focus-visible, .action-button:focus-visible {
 }
 
 @media (max-width: 520px) {
-  .dashboard-shell { padding: 2px 0 28px; }
+  .dashboard-shell { padding: 2px 0 24px; }
   .preview-toolbar { justify-content: center; margin-bottom: 18px; }
   .preview-label { width: 100%; text-align: center; }
   .preview-options { width: 100%; justify-content: space-between; }
   .preview-options label { flex: 1; padding-inline: 8px; text-align: center; }
-  .inactive-hero { min-height: 400px; padding: 48px 16px; border-radius: 25px; }
+  .inactive-hero { min-height: 380px; padding: 40px 14px; border-radius: 25px; }
   .inactive-hero::before { width: 320px; height: 320px; }
   .inactive-hero h1 { font-size: 2.25rem; }
   .hero-mark { right: -40px; width: 150px; }
   .hero-note { max-width: 260px; }
-  .support-card, .timer-panel, .entry-panel { padding: 22px 20px; border-radius: 23px; }
+  .support-card, .timer-panel, .entry-panel { padding: 20px 16px; border-radius: 23px; }
   .state-heading { padding-inline: 4px; }
   .session-actions .action-button { flex: 1 1 100%; }
   .entry-fields { grid-template-columns: 1fr; }

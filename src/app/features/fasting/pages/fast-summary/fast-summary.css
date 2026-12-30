@@ -1,5 +1,5 @@
 ﻿:host { display: block; min-width: 0; }
-.summary-page { max-width: 1320px; margin: 0 auto; padding: 12px 8px 48px; }
+.summary-page { max-width: 1320px; margin: 0 auto; padding: 6px 4px 36px; }
 h1, h2, p { margin-top: 0; }
 h1, h2 { color: var(--text); letter-spacing: -.045em; }
 .eyebrow { margin-bottom: 12px; color: var(--primary-hover); font-size: 11px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
@@ -11,7 +11,7 @@ h1, h2 { color: var(--text); letter-spacing: -.045em; }
 .summary-duration strong { color: var(--primary-hover); font-size: 2rem; font-weight: 600; letter-spacing: -.06em; white-space: nowrap; }
 .summary-duration strong span { margin-right: 7px; font-size: .5em; letter-spacing: 0; }
 .glass-panel { min-width: 0; border: 1px solid color-mix(in srgb, var(--surface) 80%, var(--border)); background: color-mix(in srgb, var(--surface) 72%, transparent); box-shadow: 0 20px 52px color-mix(in srgb, var(--primary) 9%, transparent), inset 0 1px 0 var(--surface); backdrop-filter: blur(18px) saturate(120%); -webkit-backdrop-filter: blur(18px) saturate(120%); }
-.overview-panel, .journal-panel, .reflection-panel { padding: clamp(24px, 3vw, 38px); border-radius: 30px; }
+.overview-panel, .journal-panel, .reflection-panel { padding: clamp(22px, 2.7vw, 32px); border-radius: 30px; }
 .overview-panel { position: relative; overflow: hidden; margin-bottom: 22px; }
 .section-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
 .section-heading h2 { margin-bottom: 0; font-size: clamp(1.45rem, 2.2vw, 2rem); }

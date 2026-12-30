@@ -8,7 +8,7 @@
   isolation: isolate;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 8px 8px 44px;
+  padding: 4px 4px 32px;
 }
 
 .dashboard-shell::before {
@@ -121,7 +121,7 @@ h2 {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 52px 32px;
+  padding: 44px 26px;
   border-radius: 34px;
   text-align: center;
 }

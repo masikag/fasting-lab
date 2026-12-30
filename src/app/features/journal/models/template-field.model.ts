@@ -1,4 +1,3 @@
-export interface TemplateField {}
 import { Metric } from './metric.model';
 
 export interface TemplateField {

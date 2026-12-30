@@ -1,13 +1,12 @@
 :host { display: block; min-width: 0; }
 .active-fast-page { max-width: 1440px; }
 .active-fast-page .ui-header { margin-bottom: 8px; }
-.fast-overview, .journal-section { padding: clamp(22px,2.7vw,36px); }
-.fast-overview { display: flex; flex-direction: column; align-items: center; gap: clamp(12px,1.6vw,19px); padding-block: 24px; text-align: center; }
+.fast-overview, .journal-section { padding: clamp(20px,2.5vw,30px); }
+.fast-overview { display: flex; flex-direction: column; align-items: center; gap: clamp(12px,1.6vw,19px); padding-block: 20px; text-align: center; }
 .overview-heading { display: grid; justify-items: center; gap: 7px; }
 .overview-heading h2 { margin: 0; font-size: clamp(2rem,3.2vw,3.5rem); line-height: 1.08; }
-.overview-elapsed { color: var(--text); font-size: clamp(3.2rem,6vw,5.8rem); font-variant-numeric: tabular-nums; font-weight: 500; letter-spacing: -.075em; line-height: 1; animation: overview-value-arrive 750ms var(--motion-soft-ease) both; }
-.fast-overview .session-dial--large { width: min(100%, 350px); }
-.fast-overview .session-dial__center time { font-size: clamp(2.2rem,3.2vw,3.2rem); }
+.fast-overview .session-dial--large { width: min(100%, 410px); }
+.fast-overview .session-dial__center time { font-size: clamp(2.4rem,3.7vw,3.7rem); }
 .overview-times { display: flex; justify-content: space-between; width: min(100%, 800px); gap: 24px; margin: 0; text-align: left; }
 .overview-times div { flex: 1; padding-left: 18px; border-left: 2px solid var(--primary-light); }
 .overview-times div:last-child { text-align: right; padding: 0 18px 0 0; border-right: 2px solid var(--primary-light); border-left: 0; }
@@ -32,7 +31,6 @@
 .row-actions button:last-child { color: var(--danger); }
 .row-actions button:focus-visible, .row-actions a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .journal-empty { margin-top: 20px; }
-@keyframes overview-value-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 700px) { .fast-overview, .journal-section { padding: 22px 18px; } }
-@media (max-width: 480px) { .overview-times { flex-direction: column; gap: 14px; } .overview-times div:last-child { padding: 0 0 0 18px; border-right: 0; border-left: 2px solid var(--primary-light); text-align: left; } .overview-actions .ui-button { width: 100%; } .fast-overview .session-dial--large { width: min(100%,290px); } .fast-overview .session-dial__center time { font-size: clamp(2.2rem,9vw,3rem); } }
-@media (prefers-reduced-motion: reduce) { .overview-elapsed { animation: none; } }
+@media (max-width: 700px) { .fast-overview, .journal-section { padding: 20px 16px; } }
+@media (max-width: 480px) { .overview-times { flex-direction: column; gap: 14px; } .overview-times div:last-child { padding: 0 0 0 18px; border-right: 0; border-left: 2px solid var(--primary-light); text-align: left; } .overview-actions .ui-button { width: 100%; } .fast-overview .session-dial--large { width: min(100%,340px); } .fast-overview .session-dial__center time { font-size: clamp(2.4rem,9.5vw,3.3rem); } }
+@media (max-width: 360px) { .fast-overview { padding-inline: 12px; } }
